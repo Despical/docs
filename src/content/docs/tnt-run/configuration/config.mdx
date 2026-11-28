@@ -49,6 +49,7 @@ Shortening a countdown never extends a smaller remaining timer. Negative values 
 * **`double-jumps.permissions`**: Permission-based double jump overrides. The number after the last dot becomes the player's jump amount.
 * **`jump-bar`**: Shows action bar feedback after a player uses a double jump.
 * **`level-bar-timer`**: Uses the player's experience level bar as a visual timer display.
+* **`arena-settings.fall-elimination-depth`**: Eliminates a player as soon as they fall this many blocks below the arena's start location, so they do not keep falling until they reach the void. The default (`0`) disables it and only the void eliminates players. Each arena can override it with `fall-elimination-depth` in `arenas.yml`, where `-1` uses this global value and `0` disables it for that arena.
 * **`instant-leave`**:
   * `true`: Players leave immediately when using the leave item.
   * `false`: Adds a short confirmation flow to prevent accidental exits.
