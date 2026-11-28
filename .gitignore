@@ -31,3 +31,5 @@ out/
 
 # VS Code settings
 .vscode/
+# Marketplace topics, release drafts and design sources stay on this machine
+/assets/
