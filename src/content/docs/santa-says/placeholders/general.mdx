@@ -32,8 +32,10 @@ These placeholders allow you to fetch real-time data from specific arenas.
 ### Arena Settings
 | Placeholder                                | Description                                       |
 |:-------------------------------------------|:--------------------------------------------------|
-| `%santasays_arena:min_players:<arena_id>%` | Minimum players required for the specified arena. |
-| `%santasays_arena:max_players:<arena_id>%` | Maximum players allowed for the specified arena.  |
+| `%santasays_arena:<arena_id>:min_players%` | Minimum players required for the specified arena. |
+| `%santasays_arena:<arena_id>:max_players%` | Maximum players allowed for the specified arena.  |
+
+The older `%santasays_arena:min_players:<arena_id>%` order also works.
 
 ### Live Game Data
 Format: `%santasays_arena:<arena_id>:<stat>%`

@@ -7,7 +7,7 @@ Set `Rewards-Enabled: true` to activate rewards. Four groups are available: `Win
 
 ## Command Context
 
-Commands run from the console by default. Prefix a command with `p:` to run it as the player.
+Commands run from the console by default. Prefix a command with `p:` to run it as the player. Only a `p:` at the start counts, so text such as `Group:` inside a command is left alone, and a leading slash is optional.
 
 ```yaml
 Rewards:
@@ -21,7 +21,7 @@ Rewards:
     - "p:say %map_name% has ended!"
 ```
 
-Use `chance(NUMBER):` to give a command a percentage chance. It may appear before or after `p:`.
+Use `chance(NUMBER):` to give a command a percentage chance from 0 to 100. It may appear before or after `p:`. `chance(0)` never runs and decimals such as `chance(12.5)` are rounded.
 
 ## Reward Placeholders
 
