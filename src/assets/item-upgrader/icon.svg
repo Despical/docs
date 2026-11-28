@@ -1,7 +1,21 @@
-<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="24" height="24">
-    <rect x="3" y="3" width="18" height="18" rx="3" fill="#78350F"/>
-    <path d="M7 16H17V19H7Z" fill="#F59E0B"/>
-    <path d="M9 13H15L17 16H7L9 13Z" fill="#FBBF24"/>
-    <path d="M12 5L16 10H13V13H11V10H8L12 5Z" fill="#FEF3C7"/>
-    <rect x="10" y="16" width="4" height="1" fill="#92400E"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+  <title>Item Upgrader</title>
+  <desc>A diamond sword next to golden upgrade chevrons on a violet tile.</desc>
+  <defs>
+    <linearGradient id="bg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#33195C"/><stop offset="1" stop-color="#170B2E"/></linearGradient>
+    <linearGradient id="blade" x1="40" y1="88" x2="96" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#38BDF8"/><stop offset="1" stop-color="#CFFAFE"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FDE68A"/><stop offset="1" stop-color="#F59E0B"/></linearGradient>
+  </defs>
+  <rect x="2" y="2" width="124" height="124" rx="25" fill="url(#bg)"/>
+  <rect x="2.5" y="2.5" width="123" height="123" rx="24.5" stroke="#C4B5FD" stroke-opacity=".22"/>
+  <path d="M22 106 L42 86" stroke="#7C2D12" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="19" cy="109" r="7" fill="#F59E0B"/>
+  <path d="M30 76 L52 98" stroke="#F59E0B" stroke-width="9" stroke-linecap="round"/>
+  <path d="M43 89 L90 42 L100 20 L78 30 L31 77 Z" fill="url(#blade)"/>
+  <path d="M44 86 L95 33" stroke="#E0F2FE" stroke-opacity=".75" stroke-width="3" stroke-linecap="round"/>
+  <path d="M84 106 l12-12 l12 12" stroke="#F59E0B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M84 90 l12-12 l12 12" stroke="#FBBF24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
+  <path d="M84 74 l12-12 l12 12" stroke="#FDE68A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
+  <path d="M30 24l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#FFFFFF"/>
+  <path d="M60 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#E9D5FF"/>
 </svg>

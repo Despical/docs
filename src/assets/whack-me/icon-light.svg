@@ -1,12 +1,27 @@
-<svg viewBox="0 0 124 24" xmlns="http://www.w3.org/2000/svg" width="124" height="24">
-    <path d="M10.8 4.2L13.1 2L17.8 6.7L15.5 9L10.8 4.2Z" fill="#94A3B8"/>
-    <path d="M13.1 2L14.4 1.2L19 5.8L17.8 6.7L13.1 2Z" fill="#CBD5E1"/>
-    <path d="M12.7 7.1L15 9.4L8.2 16.2L5.9 13.9L12.7 7.1Z" fill="#92400E"/>
-    <path d="M13.6 8L14.8 9.2L8 16L6.8 14.8L13.6 8Z" fill="#D97706"/>
-    <rect x="1" y="14" width="9" height="7" rx="1.3" fill="#15803D"/>
-    <path d="M1 14L5.5 11.8L10 14L5.5 16.2L1 14Z" fill="#4ADE80"/>
-    <path d="M5.5 16.2L10 14V21H5.5V16.2Z" fill="#22C55E"/>
-    <path d="M1 14L5.5 16.2V21H2.2C1.5 21 1 20.5 1 19.8V14Z" fill="#16A34A"/>
-    <path d="M10.9 12.3L12.2 11M13.1 14.3L15 14M10.4 10.1L10.4 8.7" stroke="#FACC15" stroke-width="1.2" stroke-linecap="round"/>
-    <text x="26" y="17" fill="#FFFFFF" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="800" font-size="14">WHACK ME</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="124" height="24" viewBox="0 0 124 24" fill="none">
+  <title>Whack Me</title>
+  <g transform="scale(.1875)">
+  <defs>
+    <linearGradient id="bg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#2A2160"/><stop offset="1" stop-color="#120D33"/></linearGradient>
+    <linearGradient id="target" x1="54" y1="56" x2="74" y2="96" gradientUnits="userSpaceOnUse"><stop stop-color="#D9F99D"/><stop offset="1" stop-color="#65A30D"/></linearGradient>
+    <linearGradient id="head" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F1F5F9"/><stop offset="1" stop-color="#94A3B8"/></linearGradient>
+  </defs>
+  <rect x="2" y="2" width="124" height="124" rx="25" fill="url(#bg)"/>
+  <rect x="2.5" y="2.5" width="123" height="123" rx="24.5" stroke="#A5B4FC" stroke-opacity=".22"/>
+  <ellipse cx="27" cy="100" rx="14" ry="6" fill="#0A0722"/>
+  <ellipse cx="101" cy="100" rx="14" ry="6" fill="#0A0722"/>
+  <ellipse cx="64" cy="100" rx="19" ry="7.5" fill="#0A0722"/>
+  <path d="M49 99V70a7 7 0 0 1 7-7h16a7 7 0 0 1 7 7v29Z" fill="url(#target)"/>
+  <circle cx="58" cy="78" r="3.4" fill="#1A2E05"/><circle cx="70" cy="78" r="3.4" fill="#1A2E05"/>
+  <path d="M58.5 87q5.5 4.5 11 0" stroke="#1A2E05" stroke-width="3" stroke-linecap="round"/>
+  <path d="M44 58l-7-6M52 51l-3-9" stroke="#FDE68A" stroke-width="4" stroke-linecap="round"/>
+  <path d="M110 66 80 36" stroke="#B45309" stroke-width="9" stroke-linecap="round"/>
+  <path d="M110 66 80 36" stroke="#F59E0B" stroke-width="3" stroke-linecap="round" stroke-opacity=".6"/>
+  <g transform="rotate(-45 70 40)">
+    <rect x="50" y="26" width="42" height="26" rx="7" fill="url(#head)"/>
+    <rect x="50" y="26" width="42" height="26" rx="7" stroke="#475569" stroke-opacity=".55" stroke-width="2"/>
+    <path d="M58 26v26M84 26v26" stroke="#64748B" stroke-opacity=".45" stroke-width="3"/>
+  </g>
+  </g>
+  <text x="30" y="17" fill="#FFFFFF" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="800" font-size="14">WHACK ME</text>
 </svg>

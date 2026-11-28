@@ -1,23 +1,20 @@
-<svg
-  viewBox="0 0 24 24"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
->
-  <g transform="translate(0, 0.5)">
-    <rect x="2" y="15" width="5" height="4.5" rx="1" fill="#F59E0B" />
-    <rect x="8.5" y="11" width="5" height="8.5" rx="1" fill="#F97316" />
-    <rect x="15" y="7" width="5" height="12.5" rx="1" fill="#22C55E" />
-
-    <path
-      d="M17.5 3.5V8"
-      stroke="#0F172A"
-      stroke-width="1.6"
-      stroke-linecap="round"
-    />
-    <path
-      d="M17.5 3.5H21L19 5.6L21 7.7H17.5"
-      fill="#38BDF8"
-    />
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+  <title>Advanced Parkour</title>
+  <desc>A jump arc over rising sky blocks to a checkered finish flag.</desc>
+  <defs>
+    <linearGradient id="bg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse"><stop stop-color="#0F2C52"/><stop offset="1" stop-color="#071530"/></linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#E0F2FE"/><stop offset="1" stop-color="#7DD3FC"/></linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0EA5E9"/><stop offset="1" stop-color="#075985"/></linearGradient>
+  </defs>
+  <rect x="2" y="2" width="124" height="124" rx="25" fill="url(#bg)"/>
+  <rect x="2.5" y="2.5" width="123" height="123" rx="24.5" stroke="#93C5FD" stroke-opacity=".22"/>
+  <path d="M14 98h24v16H14z" fill="url(#side)"/><path d="M14 92h24v6H14z" fill="url(#top)"/>
+  <path d="M50 78h24v36H50z" fill="url(#side)"/><path d="M50 72h24v6H50z" fill="url(#top)"/>
+  <path d="M86 58h26v56H86z" fill="url(#side)"/><path d="M86 52h26v6H86z" fill="url(#top)"/>
+  <path d="M50 92h24M86 74h26M86 92h26" stroke="#0C4A6E" stroke-opacity=".6" stroke-width="2"/>
+  <path d="M30 84C34 62 54 56 60 68M64 66c6-19 24-25 33-15" stroke="#FDE68A" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 8"/>
+  <circle cx="27" cy="83" r="6" fill="#FDE68A"/>
+  <path d="M101 52V16" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round"/>
+  <path d="M103 16h18v14h-18z" fill="#F8FAFC"/>
+  <path d="M103 16h4.5v3.5H103zM112 16h4.5v3.5H112zM107.5 19.5h4.5V23h-4.5zM116.5 19.5h4.5V23h-4.5zM103 23h4.5v3.5H103zM112 23h4.5v3.5H112zM107.5 26.5h4.5V30h-4.5zM116.5 26.5h4.5V30h-4.5z" fill="#0F172A"/>
 </svg>
