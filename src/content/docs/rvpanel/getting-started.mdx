@@ -1,0 +1,31 @@
+---
+title: "Getting Started"
+description: "Install RVPanel on Windows and customize keys, language and indicators."
+---
+
+## Install on Windows
+
+1. Close **RV There Yet?** and install [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS/releases) for the game. The development setup used UE4SS 4.0.0 Experimental (35126df9) with Unreal Engine 5.6.
+2. [Download the source archive](https://github.com/Despical/RVPanel/archive/refs/heads/main.zip). Open the outer folder.
+3. Copy the **inner** `RVPanel` folder to `Ride\Binaries\Win64\ue4ss\Mods` under your game directory.
+4. Enter a session and press **Insert**. Choose **Panel settings → Language** for English or Türkçe.
+
+Check the folder layout if nothing appears.
+
+~~~text
+Mods/
+└── RVPanel/
+    ├── enabled.txt
+    └── Scripts/
+        └── main.lua
+~~~
+
+## Customize controls
+
+Click a key and press its replacement. **Esc** cancels the assignment. A red row shows a key already assigned in RVPanel. Scroll down in any feature tab to see its indicator controls. Enable **Show on screen**, type a label and press **Enter**. Choose a preset or select **Move**, drag the label and release. Right-click cancels.
+
+## Update or remove
+
+Close the game. Move previous copies and older standalone RVPanel features outside Mods before copying the new folder. Keep UE4SS and its shared helpers. To uninstall, remove only RVPanel. Settings in `%LOCALAPPDATA%\Ride\Saved\RVPanel.ini` survive updates.
+
+If Insert does nothing, check your saved menu key and look for `[RVPanel] Ready` in the UE4SS log. If the panel works but an action fails, try solo play or host the session. Other mods changing the same inputs can interfere.

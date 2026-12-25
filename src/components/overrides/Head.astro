@@ -5,6 +5,7 @@ const normalizedPath = Astro.url.pathname.replace(/^\/+|\/+$/g, '');
 const segments = normalizedPath ? normalizedPath.split('/') : [];
 
 const projectNames: Record<string, string> = {
+    'rvpanel': 'RVPanel',
     'frameui': 'FrameUI',
     'frameui-studio': 'FrameUI Studio',
     'advanced-parkour': 'Advanced Parkour',
@@ -33,7 +34,7 @@ const pageTitle = projectName && segments.length > 1
     : undefined;
 
 const resolvedHead = head.map((item) => {
-    if (['maze-engine', 'port-bridge'].includes(segments[0]) && item.tag === 'meta' && item.attrs?.name === 'twitter:card') {
+    if (['maze-engine', 'port-bridge', 'rvpanel'].includes(segments[0]) && item.tag === 'meta' && item.attrs?.name === 'twitter:card') {
         return { ...item, attrs: { ...item.attrs, content: 'summary_large_image' } };
     }
 
@@ -101,7 +102,7 @@ if (segments.length > 0) {
 ---
 
 {resolvedHead.map(({ tag: Tag, attrs, content }) => <Tag {...attrs} set:html={content} />)}
-{!['maze-engine', 'port-bridge'].includes(segments[0]) && (
+{!['maze-engine', 'port-bridge', 'rvpanel'].includes(segments[0]) && (
     <>
         <meta property="og:image" content="https://docs.despical.dev/social-icon.png" />
         <meta property="og:image:type" content="image/png" />
@@ -119,6 +120,13 @@ if (segments.length > 0) {
         <meta property="og:image:height" content="640" />
         <meta property="og:image:alt" content="Maze Engine maze icon and project artwork" />
         <meta name="twitter:image" content="https://docs.despical.dev/images/mazeengine/social-preview.png" />
+    </>
+)}
+{segments[0] === 'rvpanel' && (
+    <>
+        <meta property="og:image" content="https://docs.despical.dev/images/rvpanel/cover.png" />
+        <meta property="og:image:alt" content="RVPanel by Despical, a motorhome crossing a mountain stream" />
+        <meta name="twitter:image" content="https://docs.despical.dev/images/rvpanel/cover.png" />
     </>
 )}
 {segments[0] === 'port-bridge' && (

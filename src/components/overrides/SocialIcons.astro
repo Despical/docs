@@ -22,6 +22,8 @@ const brandLabels = new Set(["github", "javadoc", "discord", "patreon", "spigotm
 
 const links = (config.social || [])
     .filter((l) => {
+        if (project === "rvpanel") return l.label.startsWith("rvpanel:");
+
         if (isSourceAccess)
             return l.label.startsWith("home:");
 

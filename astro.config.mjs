@@ -67,6 +67,11 @@ export default defineConfig({
                 },
                 {
                     icon: "github",
+                    label: "rvpanel:GitHub",
+                    href: "https://github.com/Despical/RVPanel",
+                },
+                {
+                    icon: "github",
                     label: "maze-engine:GitHub",
                     href: "https://github.com/Despical/MazeEngine",
                 },
@@ -1418,6 +1423,24 @@ export default defineConfig({
                                 ],
                             },
                         ],
+                    },
+                    {
+                        label: "RVPanel",
+                        id: "rvpanel",
+                        link: "/rvpanel/",
+                        icon: "rvpanel",
+                        items: [
+                            {label: "Overview", link: "/rvpanel/"},
+                            {label: "Getting Started", link: "/rvpanel/getting-started/"},
+                            {label: "Repair & Guard", link: "/rvpanel/repair/"},
+                            {label: "Drivetrain", link: "/rvpanel/drivetrain/"},
+                            {label: "Engine Control", link: "/rvpanel/engine/"},
+                            {label: "Camera", link: "/rvpanel/camera/"},
+                            {label: "Transmission", link: "/rvpanel/transmission/"},
+                            {label: "Turbo", link: "/rvpanel/turbo/"},
+                            {label: "Player", link: "/rvpanel/player/"},
+                            {label: "Time & Weather", link: "/rvpanel/time/"},
+                        ]
                     },
                     {
                         label: "Port Bridge",
