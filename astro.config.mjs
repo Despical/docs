@@ -1,6 +1,7 @@
 // @ts-check
 import {defineConfig} from 'astro/config';
 import starlight from '@astrojs/starlight';
+import canonicalLinks from './scripts/canonical-links.mjs';
 import sitemap from '@astrojs/sitemap';
 import starlightSidebarTopics from "starlight-sidebar-topics";
 import starlightImageZoom from 'starlight-image-zoom'
@@ -39,6 +40,7 @@ export default defineConfig({
     },
     integrations: [
         sitemap(),
+        canonicalLinks(),
         starlight({
             title: 'Despical Docs',
             favicon: '/favicon.svg',
