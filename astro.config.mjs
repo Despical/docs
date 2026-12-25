@@ -1430,16 +1430,26 @@ export default defineConfig({
                         link: "/rvpanel/",
                         icon: "rvpanel",
                         items: [
-                            {label: "Overview", link: "/rvpanel/"},
-                            {label: "Getting Started", link: "/rvpanel/getting-started/"},
-                            {label: "Repair & Guard", link: "/rvpanel/repair/"},
-                            {label: "Drivetrain", link: "/rvpanel/drivetrain/"},
-                            {label: "Engine Control", link: "/rvpanel/engine/"},
-                            {label: "Camera", link: "/rvpanel/camera/"},
-                            {label: "Transmission", link: "/rvpanel/transmission/"},
-                            {label: "Turbo", link: "/rvpanel/turbo/"},
-                            {label: "Player", link: "/rvpanel/player/"},
-                            {label: "Time & Weather", link: "/rvpanel/time/"},
+                            {
+                                label: "Getting Started",
+                                items: [
+                                    {label: "Introduction", link: "/rvpanel/"},
+                                    {label: "Installation & Setup", link: "/rvpanel/getting-started/"},
+                                ]
+                            },
+                            {
+                                label: "Features",
+                                items: [
+                                    {label: "Repair & Guard", link: "/rvpanel/repair/"},
+                                    {label: "Drivetrain", link: "/rvpanel/drivetrain/"},
+                                    {label: "Engine Control", link: "/rvpanel/engine/"},
+                                    {label: "Camera", link: "/rvpanel/camera/"},
+                                    {label: "Transmission", link: "/rvpanel/transmission/"},
+                                    {label: "Turbo", link: "/rvpanel/turbo/"},
+                                    {label: "Player", link: "/rvpanel/player/"},
+                                    {label: "Time & Weather", link: "/rvpanel/time/"},
+                                ]
+                            },
                         ]
                     },
                     {
