@@ -43,6 +43,8 @@ const links = (config.social || [])
         const label = index !== -1 ? link.label.substring(index + 1) : link.label;
         const icon = ["Studio", "Open Studio"].includes(label)
             ? "frameui-studio"
+            : label === "Nexus Mods"
+            ? "nexusmods"
             : label === "SpigotMC"
             ? "spigotmc"
             : label === "BuiltByBit"

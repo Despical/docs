@@ -71,6 +71,11 @@ export default defineConfig({
                     href: "https://github.com/Despical/RVPanel",
                 },
                 {
+                    icon: "external",
+                    label: "rvpanel:Nexus Mods",
+                    href: "https://www.nexusmods.com/rvthereyet/mods/100",
+                },
+                {
                     icon: "github",
                     label: "maze-engine:GitHub",
                     href: "https://github.com/Despical/MazeEngine",
