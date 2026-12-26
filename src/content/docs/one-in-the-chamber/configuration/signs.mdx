@@ -5,7 +5,7 @@ description: "Create OITC join signs in game, customize the four lines, protect 
 
 ## Link a sign
 
-1. Place a normal sign at the lobby and finish the sign editor.
+1. Place a standing, wall or hanging sign at the lobby and finish the sign editor.
 2. Face it from within ten blocks. Keep the crosshair on the sign.
 3. Run `/oitc edit courtyard` and select **Create Arena Sign**. Check the confirmation coordinates.
 4. Right-click the sign with your main hand. It uses the same join checks as `/oitc join courtyard`.
@@ -16,12 +16,18 @@ A live game can let you spectate if the editor allows spectator joining. A map t
 
 Edit the four entries in `lines`. Keep them short enough to fit the sign face. The default uses `%state%`, `%map_name%`, `%players%` and `%max_players%`. Customize the labels under `game-states` and run `/oitc reload`. The location list belongs to each map in [arenas.yml](/one-in-the-chamber/configuration/arenas/).
 
-To remove a join sign, break it with `oitc.sign.break`. Unlink signs before changing the lobby layout or moving a world.
+To remove a join sign, break it with `oitc.sign.break`. A cancelled break leaves the sign linked. Unlink signs before changing the lobby layout or moving a world.
+
+## Troubleshooting
+
+- If 3.0.0 logged a `ClassCastException` when you linked a standing sign, update to 3.0.1 or later. Check the sign after restarting and relink it if needed.
+- OITC keeps sign locations for unavailable worlds in `arenas.yml`. Load the world before OITC starts, then restart the server.
+- Only the first four lines of a sign layout are displayed. Missing lines are cleared.
 
 ## Default file
 
 <details>
-<summary>Show signs.yml from OITC 3.0.0</summary>
+<summary>Show signs.yml from OITC 3.0</summary>
 
 ```yaml
 # =============================================================== #
