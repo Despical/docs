@@ -2,6 +2,7 @@
 import {defineConfig} from 'astro/config';
 import starlight from '@astrojs/starlight';
 import canonicalLinks from './scripts/canonical-links.mjs';
+import { withGuideDates } from './scripts/guide-dates.mjs';
 import sitemap from '@astrojs/sitemap';
 import starlightSidebarTopics from "starlight-sidebar-topics";
 import starlightImageZoom from 'starlight-image-zoom'
@@ -40,7 +41,7 @@ export default defineConfig({
         inlineStylesheets: "always",
     },
     integrations: [
-        sitemap(),
+        sitemap({ serialize: withGuideDates() }),
         canonicalLinks(),
         starlight({
             title: 'Despical Docs',

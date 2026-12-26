@@ -17,6 +17,10 @@ jobs:
     steps:
       - name: Checkout your repository using git
         uses: actions/checkout@v5
+        with:
+          # Read per-guide commit dates without downloading old versions of media.
+          fetch-depth: 0
+          filter: blob:none
       - name: Install, build, and upload your site
         uses: withastro/action@v5
         with:
