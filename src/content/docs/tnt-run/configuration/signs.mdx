@@ -7,9 +7,15 @@ The `signs.yml` file controls arena join signs. Signs can show the arena state, 
 
 ---
 
+## Link a sign
+
+Place a standing, wall or hanging sign. Look at it from within ten blocks, run `/tr edit <arena_id>` and click **Create Arena Sign**. Right-click the sign with your main hand to join. Staff can remove a link by breaking the sign with `tntrun.sign.break`.
+
+If an older build logged a `ClassCastException` while linking a standing or hanging sign, update to 2.9.4 and test the sign again. Relink it if needed. Cancelled breaks keep the link. If a sign's world is unavailable at startup, its location stays in `arenas.yml`. Load that world before TNT Run and restart.
+
 ## Sign Lines
 
-The `lines` section defines the four lines shown on registered arena signs.
+The `lines` section defines the four lines shown on registered arena signs. TNT Run ignores extra lines and clears unused ones.
 
 ```yaml
 lines:
