@@ -70,7 +70,7 @@ If the songs are different, the previous song always stops and the new one start
 
 Songs live in `plugins/TNTRun/musics/`. Drop any `.nbs` file into the folder and restart the server; the file name (without `.nbs`) becomes the song name shown in the menu.
 
-From 2.9.4, new installations start with an empty music folder. Upgrades keep your existing songs. If an arena references a missing file, TNT Run resets that selection to **No Song** at startup and writes a warning to the console.
+TNT Run copies five bundled songs into the folder on the first start only. Songs you delete are never restored, and an arena that references a missing song is reset to **No Song** at startup with a console warning.
 
 On startup the console lists every loaded song with its length:
 
