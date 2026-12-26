@@ -3,6 +3,9 @@ title: "bossbar.yml"
 description: "Show lobby progress, countdowns, the leading player and the score target on the shared OITC boss bar."
 ---
 
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import GameScreenshot from "../../../../components/GameScreenshot.astro";
+
 Set `enabled: true` and turn on **Game BossBar** for the arena in the editor. Each phase has a `title`, `color` and `overlay`. Use `title: ""` to hide one phase. Use `/oitc reload` to apply changes.
 
 | State | What the bar measures |
@@ -11,6 +14,15 @@ Set `enabled: true` and turn on **Game BossBar** for the arena in the editor. Ea
 | `starting` | Remaining time relative to the pre-game countdown. |
 | `in-game` | Highest kill count divided by the target. With 10 kills toward 25, the bar is 40% full. |
 | `ending` | Remaining time before returning to the lobby or exit. |
+
+<Tabs>
+    <TabItem label="Waiting">
+        <GameScreenshot src="/images/one-in-the-chamber/bar-waiting.webp" width={544} height={42} alt="The yellow bar is half full with one of the two required players waiting." />
+    </TabItem>
+    <TabItem label="In game">
+        <GameScreenshot src="/images/one-in-the-chamber/bar-playing.webp" width={434} height={42} alt="The green bar shows ArcherOne leading with 9 of 25 kills and 3 minutes 31 seconds left." />
+    </TabItem>
+</Tabs>
 
 All viewers of one game share this bar. The title accepts `%players%`, `%min_players%`, `%timer%`, `%formatted_timer%`, `%leader%`, `%leader_score%` and `%target%`. Personal stats belong on the [sidebar](/one-in-the-chamber/configuration/scoreboard/).
 

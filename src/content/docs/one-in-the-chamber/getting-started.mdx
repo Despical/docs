@@ -4,6 +4,7 @@ description: "Install OITC on a Paper server with Java 25, check the optional in
 ---
 
 import { Steps } from "@astrojs/starlight/components";
+import GameScreenshot from "../../../components/GameScreenshot.astro";
 
 Start with a Paper server, a safe arena map and two players. The JAR includes the game, setup menus and flat-file storage. Bring your own map.
 
@@ -36,6 +37,8 @@ Start with a Paper server, a safe arena map and two players. The JAR includes th
 ## First match
 
 Run `/oitc join courtyard` from one account, then `/oitc join` from the other. After the countdown both players should receive a bow, a wooden sword and one arrow. Land a shot. The target should respawn and the shooter should receive a replacement arrow.
+
+<GameScreenshot src="/images/one-in-the-chamber/kit.webp" width={372} height={85} alt="The starting hotbar with a wooden sword, a bow and one arrow." />
 
 For a short test, set **Winning Score** to 2 in the editor before joining. Reset it to 25 when you finish testing. See [Gameplay](/one-in-the-chamber/gameplay/) for round and replay rules.
 

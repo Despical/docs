@@ -3,7 +3,26 @@ title: "stats-menu.yml"
 description: "Edit the six-row OITC player stats inventory, archery totals, per-arena personal bests and leaderboard rows."
 ---
 
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import GameScreenshot from "../../../../../components/GameScreenshot.astro";
+
 Open the default six-row menu with `/oitc stats` or `/oitc stats Alex`. The main profile shows lifetime totals. Select **View Arena Records** to compare personal scores with arena rankings.
+
+<Tabs>
+    <TabItem label="Profile">
+        <GameScreenshot src="/images/one-in-the-chamber/stats.png" width={352} height={254} alt="The stats profile with a compass under the player head and two rows of match and combat statistics." />
+    </TabItem>
+    <TabItem label="Archery">
+        Hover over the arrow to compare shots fired with arrow kills.
+
+        <GameScreenshot src="/images/one-in-the-chamber/archery.webp" width={166} height={76} alt="Archery tooltip showing 9 arrows fired and 9 arrow kills." />
+    </TabItem>
+    <TabItem label="Arena records">
+        Select the compass and hover over a map to see your best score and the top players.
+
+        <GameScreenshot src="/images/one-in-the-chamber/records.png" width={352} height={254} alt="Courtyard leaderboard with ArcherOne in first place and a personal best of 9." />
+    </TabItem>
+</Tabs>
 
 ## Main menu variables
 

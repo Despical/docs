@@ -3,6 +3,8 @@ title: "signs.yml"
 description: "Create OITC join signs in game, customize the four lines, protect a sign and remove a link."
 ---
 
+import GameScreenshot from "../../../../components/GameScreenshot.astro";
+
 ## Link a sign
 
 1. Place a standing, wall or hanging sign at the lobby and finish the sign editor.
@@ -15,6 +17,18 @@ A live game can let you spectate if the editor allows spectator joining. A map t
 ## State and layout
 
 Edit the four entries in `lines`. Keep them short enough to fit the sign face. The default uses `%state%`, `%map_name%`, `%players%` and `%max_players%`. Customize the labels under `game-states` and run `/oitc reload`. The location list belongs to each map in [arenas.yml](/one-in-the-chamber/configuration/arenas/).
+
+If the title gets cut off, use a short first line. This Courtyard sign uses the following layout.
+
+<GameScreenshot src="/images/one-in-the-chamber/join-sign.webp" width={858} height={432} alt="A dark oak sign showing OITC, WAITING, Courtyard and 0 of 12 players." />
+
+```yaml
+lines:
+  - "<gradient:#FF1744:#D50000><bold>OITC</bold></gradient>"
+  - "%state%"
+  - "<gradient:#00E676:#29B6F6><bold>%map_name%</bold></gradient>"
+  - "<#455A64>[ <#CFD8DC>%players% <#455A64>/ <#CFD8DC>%max_players% <#455A64>]"
+```
 
 To remove a join sign, break it with `oitc.sign.break`. A cancelled break leaves the sign linked. Unlink signs before changing the lobby layout or moving a world.
 

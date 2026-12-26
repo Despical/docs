@@ -3,18 +3,25 @@ title: "Spectator Mode"
 description: "Allow players to watch live OITC matches and customize the spectator teleporter, flight settings, visibility and chat."
 ---
 
+import GameScreenshot from "../../../../components/GameScreenshot.astro";
+
 ## Watch a live match
 
 Use `/oitc join courtyard` during an active round or interact with a linked arena sign. The editor's **Configure Player Settings → Spectator Joining** switch must be on. Quick join always searches for a waiting or starting lobby.
 
 Spectators can fly, follow players and see the match HUD. They cannot deal damage, take a podium position or earn participant rewards. A player who dies during a round respawns as a fighter.
 
+<GameScreenshot src="/images/one-in-the-chamber/watching.webp" width={808} height={414} alt="A flying spectator watches ArcherOne and ArcherTwo on opposite sides of the Courtyard target." />
+
 ## Spectator items
+
+<GameScreenshot src="/images/one-in-the-chamber/spectator-kit.webp" width={372} height={85} alt="Spectator hotbar showing the compass, comparator, paper and bed." />
 
 | Item | What it opens |
 | --- | --- |
 | Teleporter | A [paged list](/one-in-the-chamber/configuration/menu/spectator-teleporter/) of players you can follow. |
 | Spectator Settings | [Night vision, flight speed and visibility](/one-in-the-chamber/configuration/menu/spectator-settings/) for other spectators. |
+| Play Again | Right-click the paper [after the result](/one-in-the-chamber/gameplay/#play-again) to play another round. |
 | Return to Lobby | The departure countdown. Use `/oitc leave` for an immediate exit. |
 
 Spectator preferences are saved with the player's statistics. Leaving restores the player's previous game mode, inventory, effects and flight settings.

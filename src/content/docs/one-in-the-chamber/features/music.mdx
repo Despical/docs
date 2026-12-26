@@ -3,6 +3,8 @@ title: "Arena Music"
 description: "Configure optional NoteBlockAPI playback using your own NBS files for lobby, match and end phases."
 ---
 
+import GameScreenshot from "../../../../components/GameScreenshot.astro";
+
 OITC runs silently apart from [game sounds](/one-in-the-chamber/configuration/sounds/) until you install NoteBlockAPI and choose tracks. The JAR ships without songs.
 
 ## Add a track
@@ -12,6 +14,8 @@ OITC runs silently apart from [game sounds](/one-in-the-chamber/configuration/so
 3. Restart and check the console for the number of songs loaded.
 4. Open `/oitc edit courtyard`, select **Arena Music** and choose the lobby, in-game or end phase.
 5. Right-click a track to preview it. Left-click to select it. Use the empty selection to clear that phase.
+
+<GameScreenshot src="/images/one-in-the-chamber/music.png" width={352} height={182} alt="The three discs select lobby, in-game and end-game music. Green dye below the last two discs indicates that continuation is enabled." />
 
 ## Change phases
 

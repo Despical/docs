@@ -3,6 +3,8 @@ title: "Gameplay Overview"
 description: "Learn the one-shot rules, target score, respawns, tie-break order, spectating and replay in OITC."
 ---
 
+import GameScreenshot from "../../../components/GameScreenshot.astro";
+
 ## Join a match
 
 Open `/oitc` and select **Play** or run `/oitc join`. Quick join looks for a lobby with space and prioritizes the one with the most players. Choose a map with `/oitc join courtyard` or right-click a linked sign.
@@ -16,6 +18,8 @@ The default match needs **2 players** and has space for **12**. The countdown sh
 - Every kill earns one arrow. Use your sword when you run out. Sword damage follows normal melee damage until the finishing hit.
 - On death, you reappear at a spawn away from opponents. The default two seconds of protection end as soon as you attack.
 - Your score survives a death. Your current kill streak resets. Falling into the void counts as a death with no kill credit.
+
+<GameScreenshot src="/images/one-in-the-chamber/in-game.webp" width={1136} height={396} alt="Two opponents face off in Courtyard. The sidebar shows three active players and ArcherOne leading by one kill." />
 
 ## Win the round
 

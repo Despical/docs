@@ -3,11 +3,15 @@ title: "Combat & Respawns"
 description: "Configure spawn protection and healing, design fair spawn points and understand weapon damage and kill credit."
 ---
 
+import GameScreenshot from "../../../../components/GameScreenshot.astro";
+
 ## Make a fair spawn layout
 
 Place spawns on different blocks in a single world. Face each position toward a safe route into the arena. OITC compares the distance from every candidate spawn to its nearest opponent, then selects the point with the most space. Equally good positions are shuffled. At round start it also considers positions already assigned to other players.
 
 Two spawns are enough to register a map. Larger matches benefit from at least one per player, solid cover and more than one route out of each position.
+
+<GameScreenshot src="/images/one-in-the-chamber/duel.webp" width={1230} height={546} alt="An exposed line of sight across Courtyard gives the archer a clear shot. Use cover to protect spawn points." />
 
 ## Configure combat
 
@@ -27,6 +31,12 @@ Run `/oitc reload` after changing these [settings](/one-in-the-chamber/configura
 ## Damage and ammunition
 
 A hit from a tracked arrow scores one kill against an unprotected opponent in the same arena. A melee finishing blow earns the same point and replacement arrow. A successful arrow hit also counts toward **Arrow Kills**. Kills can build a reserve of extra shots. Death clears that reserve and starts a fresh life with one arrow.
+
+<details>
+    <summary>Watch a single arrow hit in slow motion</summary>
+
+    <GameScreenshot src="/images/one-in-the-chamber/arrow-hit.gif" width={704} height={272} alt="An arrow crosses the courtyard and the target respawns after the hit." />
+</details>
 
 An opponent's death resets their streak and removes their pending shots. Falling into the void counts as a death. Ordinary fall damage and damage from outside the match are blocked. Check world PvP and region settings if attacks never register.
 

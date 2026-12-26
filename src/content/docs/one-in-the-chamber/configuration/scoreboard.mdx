@@ -3,11 +3,23 @@ title: "scoreboard.yml"
 description: "Edit OITC sidebars for each state using player count, timer, kills, deaths, target and leader variables."
 ---
 
+import { Tabs, TabItem } from "@astrojs/starlight/components";
+import GameScreenshot from "../../../../components/GameScreenshot.astro";
+
 The sidebar is enabled globally in [config.yml](/one-in-the-chamber/configuration/config/) and per map in **Configure Player Settings**. Disable it if your existing sidebar plugin provides the whole display.
 
 ## Layouts
 
 Use `waiting`, `starting-half`, `starting`, `starting-full`, `in-game` and `ending` to customize each stage. A layout contains a MiniMessage `title` and a `lines` list. Use an empty string for spacing.
+
+<Tabs>
+    <TabItem label="Waiting">
+        <GameScreenshot src="/images/one-in-the-chamber/sidebar-waiting.webp" width={292} height={236} alt="The waiting sidebar shows Courtyard with one of twelve places filled and one more player needed." />
+    </TabItem>
+    <TabItem label="In game">
+        <GameScreenshot src="/images/one-in-the-chamber/sidebar-playing.webp" width={252} height={182} alt="The in-game sidebar shows kills, deaths, streak, the leading player and three participants." />
+    </TabItem>
+</Tabs>
 
 ## Line variables
 

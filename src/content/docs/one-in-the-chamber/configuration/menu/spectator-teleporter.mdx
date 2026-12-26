@@ -3,7 +3,11 @@ title: "spectator-teleporter-menu.yml"
 description: "Customize OITC spectator teleport items, player entries and page controls."
 ---
 
+import GameScreenshot from "../../../../../components/GameScreenshot.astro";
+
 A spectator can right-click the **Teleporter** in hotbar slot 0 and select a participant. The five-row inventory uses a player entry template and previous and next page controls.
+
+<GameScreenshot src="/images/one-in-the-chamber/teleporter.png" width={352} height={218} alt="Two player heads in the second row of the Teleporter menu, one for each participant." />
 
 Use `%target%` in the entry to display the player's name. Keep the navigation slots separate from player entries. The defaults put the previous and next buttons at slots 36 and 44. If the list changes while a viewer is watching, reopen it to select a current player.
 

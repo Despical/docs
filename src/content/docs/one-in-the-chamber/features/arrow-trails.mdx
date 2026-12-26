@@ -3,7 +3,27 @@ title: "Arrow Trails"
 description: "Choose an OITC arrow particle, tune count and interval, disable trails per map and limit effects to nearby viewers."
 ---
 
+import GameScreenshot from "../../../../components/GameScreenshot.astro";
+
 Each tracked arrow can leave a trail so players can see where a shot came from. Only players and spectators in that arena, in the same world and within **64 blocks** of the arrow, receive the particle effect.
+
+<video controls muted playsinline preload="none" width="1008" height="418"
+    style="width: 100%; height: auto; border-radius: 0.625rem;"
+    poster="/images/one-in-the-chamber/arrow-trails.webp"
+    aria-label="Slow-motion comparison of four OITC arrow trails in Courtyard"
+    aria-describedby="trail-examples">
+    <source src="/images/one-in-the-chamber/arrow-trails.mp4" type="video/mp4" />
+    <a href="/images/one-in-the-chamber/arrow-trails.mp4">Download the arrow trail comparison</a>
+</video>
+
+<p id="trail-examples">The same shot plays at 40% speed with four settings. The number beside each particle is its <code>count</code>. All four use an interval of one tick.</p>
+
+| Particle | Count | Appearance |
+| --- | ---: | --- |
+| `END_ROD` | 2 | White points linger along the arc. |
+| `FLAME` | 6 | Bright orange flames mark the path. |
+| `ELECTRIC_SPARK` | 8 | Pale sparks flash behind the arrow. |
+| `CRIT` | 5 | Small star-shaped particles fade quickly. |
 
 ## Change the effect
 
@@ -29,6 +49,8 @@ Run `/oitc reload`. If the name is invalid or the particle needs additional data
 ## Choose maps
 
 Open `/oitc edit courtyard`, select **Configure Player Settings** and click the **firework star**. Both the global and arena switches must be on. A hidden trail has no effect on damage or ammo.
+
+<GameScreenshot src="/images/one-in-the-chamber/arrow-toggle.webp" width={390} height={156} alt="The Arrow Trails tooltip shows the map switch enabled and points to config.yml for the effect." />
 
 ## Keep a busy arena readable
 
