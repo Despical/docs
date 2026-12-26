@@ -1721,10 +1721,6 @@ export default defineConfig({
                                         label: "Arena Setup",
                                         link: "/one-in-the-chamber/arena-setup",
                                     },
-                                    {
-                                        label: "Upgrading from 2.x",
-                                        link: "/one-in-the-chamber/upgrade",
-                                    },
                                 ],
                             },
                             {
@@ -2715,7 +2711,7 @@ export default defineConfig({
                 ], {
                     exclude: ["/source-access"],
                     topics: {
-                        "one-in-the-chamber": ["/one-in-the-chamber/configuration/menus"],
+                        "one-in-the-chamber": ["/one-in-the-chamber/configuration/menus", "/one-in-the-chamber/upgrade"],
                         "tnt-run": ["/tnt-run/configuration/menus"],
                         "kotl": ["/kotl/configuration/menus"],
                         "whack-me": ["/whack-me/configuration/menus"],

@@ -28,7 +28,9 @@ import wardenPartyDark from "../../assets/warden-party/icon-dark.svg";
 import spigotWebhookLight from "../../assets/spigot-webhook/icon-light.svg";
 import spigotWebhookDark from "../../assets/spigot-webhook/icon-dark.svg";
 
-import oitc from "../../assets/one-in-the-chamber/icon.svg";
+import oitcLight from "../../assets/one-in-the-chamber/icon-light.svg";
+import oitcDark from "../../assets/one-in-the-chamber/icon-dark.svg";
+
 import tntRunLight from "../../assets/tnt-run/icon-light.svg";
 import tntRunDark from "../../assets/tnt-run/icon-dark.svg";
 
@@ -79,7 +81,7 @@ const LOGO_MAP = {
     "/eat-everything": { light: eatEverythingLight, dark: eatEverythingDark, circle: false },
     "/warden-party": { light: wardenPartyLight, dark: wardenPartyDark, circle: false },
     "/spigot-webhook": { light: spigotWebhookLight, dark: spigotWebhookDark, circle: false },
-    "/one-in-the-chamber": { light: oitc, dark: oitc, circle: false },
+    "/one-in-the-chamber": { light: oitcLight, dark: oitcDark, circle: false },
     "/tnt-run": { light: tntRunLight, dark: tntRunDark, circle: false },
     "/whack-me": { light: whackMeLight, dark: whackMeDark, circle: false },
     "/kotl": { light: kotlLight, dark: kotlDark, circle: false },
@@ -106,6 +108,7 @@ for (const key of Object.keys(LOGO_MAP)) {
     }
 }
 
+const isOitc = current === LOGO_MAP["/one-in-the-chamber"];
 const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
 ---
 
@@ -115,17 +118,17 @@ const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
                 width="96"
                 height="96"
                 class:list={["light:sl-hidden print:hidden", current.circle ? "circle-logo" : ""]}
-                alt={isSourceAccess ? "" : "Logo (Light)"}
+                alt={isSourceAccess || isOitc ? "" : "Logo (Light)"}
                 src={current.light}
         />
         <Image
                 width="96"
                 height="96"
                 class:list={["dark:sl-hidden print:block", current.circle ? "circle-logo" : ""]}
-                alt={isSourceAccess ? "" : "Logo (Dark)"}
+                alt={isSourceAccess || isOitc ? "" : "Logo (Dark)"}
                 src={current.dark}
         />
-        <span class="sr-only notranslate" translate="no">{isSourceAccess ? "Source Access" : siteTitle}</span>
+        <span class="sr-only notranslate" translate="no">{isSourceAccess ? "Source Access" : isOitc ? "OITC" : siteTitle}</span>
     </a>
 )}
 

@@ -1,6 +1,6 @@
 ---
 title: "mysql.yml"
-description: "Connect OITC to MySQL, configure a dedicated table and check an import from the original 2.x schema."
+description: "Connect OITC to MySQL, configure a dedicated table and verify that player statistics are saved."
 ---
 
 import { Aside } from "@astrojs/starlight/components";
@@ -25,14 +25,12 @@ test-on-startup: true
 ```
 
 <Aside type="caution" title="Changing storage">
-    Switching the storage mode between flat files and MySQL starts using the selected store. It does not copy existing 3.0 data between them. Keep backups, credentials and the `legacy-2.x` directory private.
+    Changing the storage mode does not copy statistics between flat files and MySQL. Keep your backups and database credentials private.
 </Aside>
 
-## Import an old table
+## Connection checks
 
-During a [2.x upgrade](/one-in-the-chamber/upgrade/), OITC keeps the old table as a read source and creates a separate target. For an original `oitc_stats` table the new default is `oitc_stats_v3`. Each start with a legacy table configured copies only UUIDs missing from the new table.
-
-Use different table names containing letters, digits and underscores. Compare the migrated totals before clearing `legacy-stats-table`. Clear that field and restart before archiving the source table. If initialization fails, resolve the reported connection, schema or permission error and restart. Players must finish loading their data before joining.
+Use letters, digits and underscores in table names. If initialization fails, check the connection settings, schema and account permissions in the server log, then restart. Players must finish loading their data before joining.
 
 ## Default file
 
@@ -70,12 +68,9 @@ user: root
 password: <your_password>
 
 # The name of the table used to store plugin-specific data.
-# It is not recommended to change this value after the initial setup
-# unless you are performing a data migration.
+# Keep the same table name after setup to continue using existing records.
 stats-table: oitc_stats_v3
 
-# Optional source for a 2.x upgrade. Each startup imports only missing UUIDs.
-# Keep the original table until you have verified the migration.
 legacy-stats-table: ""
 
 # If true, the plugin will attempt to connect to the database during server startup.

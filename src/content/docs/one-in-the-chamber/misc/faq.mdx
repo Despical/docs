@@ -1,11 +1,11 @@
 ---
 title: "Frequently Asked Questions"
-description: "Troubleshoot OITC version errors, unavailable maps, arrows, player recovery, leaderboards, upgrades and menu setup."
+description: "Troubleshoot OITC version errors, unavailable maps, arrows, player recovery, leaderboards and menu setup."
 ---
 
 ## Why does the plugin fail to enable?
 
-Check the server startup log for the first OITC error. Use Java 25 and a Paper-compatible build from 1.21.11 through 26.4.x. Keep one OITC JAR in `plugins/`. On an old installation, check [Upgrading from 2.x](/one-in-the-chamber/upgrade/) before changing any data.
+Check the server startup log for the first OITC error. Use Java 25 and a Paper-compatible build from 1.21.11 through 26.4.x. Keep one OITC JAR in `plugins/`.
 
 ## Why is my arena unavailable?
 
@@ -27,9 +27,9 @@ Check both switches in [Arrow Trails](/one-in-the-chamber/features/arrow-trails/
 
 Join a registered lobby and use `/oitc start` with the staff permission. You can inspect the kit and map alone. Use a second account to test hits, respawns, scoring and the ending. Use a separate test server for [debug commands](/one-in-the-chamber/commands/debug/).
 
-## Why are stats missing after an upgrade?
+## Why are player stats missing?
 
-Confirm that the UUID matches the previous player and check `database` in `config.yml`. A server changing authentication modes can assign a different UUID. For SQL, inspect the configured tables and import log. See [MySQL](/one-in-the-chamber/configuration/mysql/). An old flat-file record without a name appears on boards after the player has connected and their data has been saved.
+Check `database` in `config.yml` and confirm that the player UUID matches the saved record. Changing authentication modes can assign a different UUID. For [MySQL](/one-in-the-chamber/configuration/mysql/), verify the database name, table and connection log. A record without a name appears on leaderboards after the player connects and their data is saved.
 
 ## Why is a player's inventory backup still on disk?
 
