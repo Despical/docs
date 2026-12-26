@@ -5,6 +5,8 @@ description: "Create OITC join signs in game, customize the four lines, protect 
 
 import GameScreenshot from "../../../../components/GameScreenshot.astro";
 
+---
+
 ## Link a sign
 
 1. Place a standing, wall or hanging sign at the lobby and finish the sign editor.
@@ -13,6 +15,8 @@ import GameScreenshot from "../../../../components/GameScreenshot.astro";
 4. Right-click the sign with your main hand. It uses the same join checks as `/oitc join courtyard`.
 
 A live game can let you spectate if the editor allows spectator joining. A map that still needs registration cannot accept players.
+
+---
 
 ## State and layout
 
@@ -32,16 +36,25 @@ lines:
 
 To remove a join sign, break it with `oitc.sign.break`. A cancelled break leaves the sign linked. Unlink signs before changing the lobby layout or moving a world.
 
+---
+
 ## Troubleshooting
 
 - If a sign does not respond, check that the arena is registered. Face the sign and select **Create Arena Sign** in the editor to link it again.
 - OITC keeps sign locations for unavailable worlds in `arenas.yml`. Load the world before OITC starts, then restart the server.
 - Only the first four lines of a sign layout are displayed. Missing lines are cleared.
 
-## Default file
+---
 
-<details>
-<summary>Show signs.yml from OITC 3.0</summary>
+## Sign state labels
+
+The lobby uses `waiting`, `starting` or `full-game`. Use `in-game` during combat, `ending` for results, `restarting` during reset and `inactive` for unavailable arenas. Update the text under `game-states` to translate the status without changing its key. The sign reads the map's display name from `map-name`. A longer translation may fit on the sidebar but run past the edge of a sign.
+
+Linking saves the block location with the arena. Changing the layout updates existing signs on reload. Moving a sign requires linking its new block.
+
+---
+
+## Default file
 
 ```yaml
 # =============================================================== #
@@ -88,7 +101,3 @@ lines:
   - "<gradient:#00E676:#29B6F6><bold>%map_name%</bold></gradient>"
   - "<#455A64>[ <#CFD8DC>%players% <#455A64>/ <#CFD8DC>%max_players% <#455A64>]"
 ```
-
-</details>
-
-[View on GitHub](https://github.com/Despical/OITC/blob/main/src/main/resources/signs.yml)

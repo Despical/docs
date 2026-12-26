@@ -3,6 +3,8 @@ title: "items.yml"
 description: "Choose OITC weapon materials, item slots, lore, replay actions and lobby departure messages."
 ---
 
+import GameScreenshot from "../../../../components/GameScreenshot.astro";
+
 The default file in `plugins/OITC/` defines the two weapons and the items for leaving or playing again. Slots start at **0** at the left of the hotbar. Keep each key stable and choose a material that supports the action.
 
 | Key | Default | Slot | When it appears |
@@ -12,6 +14,10 @@ The default file in `plugins/OITC/` defines the two weapons and the items for le
 | Ammunition | `ARROW` | 7 | The game places one arrow here at the start of a life. Reserve this slot during play. |
 | `play-again` | `PAPER` | 7 | After the result, when the kit has been cleared. |
 | `leave-item` | `RED_BED` | 8 | Lobby, spectator mode and the end of the match. |
+
+<GameScreenshot src="/images/one-in-the-chamber/kit.webp" width={372} height={85} alt="The starting hotbar with a wooden sword, a bow and one arrow." />
+
+---
 
 ## Change the sword
 
@@ -29,10 +35,26 @@ items:
 
 Use `/oitc reload`, then join a fresh round. The next kit uses your changes. Spectator tools and setup controls live in [menu files](/one-in-the-chamber/configuration/menus/).
 
-## Default file
+---
 
-<details>
-<summary>Show items.yml from OITC 3.0</summary>
+## Item fields
+
+| Field | Use |
+| --- | --- |
+| `material` | Server material name. Keep `BOW` for shooting and a sword for melee. |
+| `name` | MiniMessage display name. Translating it keeps the item's action. |
+| `lore` | Description lines shown on hover. Put each line in its own list entry. |
+| `slot` | Position in the hotbar, from 0 to 8. Keep items used in the same phase in different slots. |
+
+---
+
+## Leave and play again
+
+The bed uses `instant-leave` from [config.yml](/one-in-the-chamber/configuration/config/). With the default delay, a second click cancels leaving. The paper can place a player in the next round. Keep the cancellation instructions when translating either item.
+
+---
+
+## Default file
 
 ```yaml
 items:
@@ -72,7 +94,3 @@ items:
       - "<#00E676><bold>Right-click again to cancel the teleport!"
     teleport-cancelled: "<#FF5252><bold>Teleport cancelled!"
 ```
-
-</details>
-
-[View on GitHub](https://github.com/Despical/OITC/blob/main/src/main/resources/items.yml)

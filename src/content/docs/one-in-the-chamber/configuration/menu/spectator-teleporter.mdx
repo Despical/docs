@@ -13,10 +13,23 @@ Use `%target%` in the entry to display the player's name. Keep the navigation sl
 
 See [Spectator Mode](/one-in-the-chamber/features/spectator-mode/) to control who can watch a match.
 
-## Default file
+---
 
-<details>
-<summary>Show menu/spectator-teleporter-menu.yml from OITC 3.0</summary>
+## Player entries and navigation
+
+| Key | Effect |
+| --- | --- |
+| `rows` and `title` | Inventory height and MiniMessage heading. Five rows provide slots 0–44. |
+| `items.spectator-teleporter` | Hotbar opener. Its slot belongs to the spectator kit. |
+| `items.teleport-player` | Repeated entry for each participant. Keep `%target%` in the name or lore. |
+| `items.background-fill` | Appearance of unused cells. |
+| `items.previous-page`, `items.next-page` | Page controls for a list longer than one screen. |
+
+After a layout change, reload and reopen the compass. Select a participant who is still in the match and verify that the spectator moves to that player.
+
+---
+
+## Default file
 
 ```yaml
 # =============================================================== #
@@ -60,7 +73,3 @@ items:
     name: "<#FFCA28><bold>Next Page"
     lore: []
 ```
-
-</details>
-
-[View on GitHub](https://github.com/Despical/OITC/blob/main/src/main/resources/menu/spectator-teleporter-menu.yml)

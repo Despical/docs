@@ -3,21 +3,61 @@ title: "Arena Commands"
 description: "Create, inspect, edit or delete an OITC arena and grant access to individual setup actions."
 ---
 
-Arena commands run in game. Grant `oitc.arena.*` for all four commands, or delegate each action separately.
+import GameScreenshot from "../../../../components/GameScreenshot.astro";
 
-| Command | Permission | Effect |
-| --- | --- | --- |
-| `/oitc create courtyard` | `oitc.arena.create` | Creates an unregistered arena and sends a clickable setup shortcut. |
-| `/oitc edit courtyard` | `oitc.arena.edit` | Opens the editor when you are outside a game and the target arena is empty. |
-| `/oitc list` | `oitc.arena.list` | Lists loaded arenas. Select a ready map to join or an incomplete one to edit. |
-| `/oitc delete courtyard` | `oitc.arena.delete` | Displays the confirmation message. |
+Run arena commands in game. Grant `oitc.arena.*` for all four actions or give builders only the permissions they need. The arena ID stays the same when you rename a map.
 
-## Create a map
+---
 
-Use a short ID containing letters A to Z, digits, hyphens or underscores. IDs are case-sensitive. A display name can be set separately. Follow [Arena Setup](/one-in-the-chamber/arena-setup/) for the exact menu steps.
+## Create Command
 
-## Remove a map
+Use `oitc.arena.create` to create an unregistered arena. Choose a unique, case-sensitive ID of 1–48 letters (A–Z or a–z), digits, underscores or hyphens.
 
-Back up `arenas.yml` first. Use `/oitc delete courtyard --cancel` to keep the arena, or `/oitc delete courtyard --confirm` to stop its game and remove the registration and sign links. Deleting an arena leaves the Minecraft world in place.
+```bash
+/oitc create <arena_id>
+/oitc create courtyard
+```
 
-For a leaderboard reset, use **Reset Arena Records** in the editor instead. It clears personal bests for that arena and the map record while preserving lifetime kills and wins.
+<GameScreenshot src="/images/one-in-the-chamber/created.webp" width={664} height={178} alt="Creation Successful for courtyard, with the clickable setup link." />
+
+The setup link opens the editor. Players can join once the map is registered.
+
+---
+
+## Delete Command
+
+With `oitc.arena.delete`, request removal and then confirm or cancel it using the same ID. Back up [arenas.yml](/one-in-the-chamber/configuration/arenas/) first.
+
+```bash
+/oitc delete courtyard
+/oitc delete courtyard --cancel
+```
+
+To proceed, use `/oitc delete courtyard --confirm` after the request. This stops the game, unregisters the arena and removes its sign links. The Minecraft world stays in place.
+
+To clear high scores only, use **Reset Arena Records** in the editor. This keeps lifetime totals and every other arena's records.
+
+---
+
+## List Command
+
+Players with `oitc.arena.list` can list loaded arenas. Select a registered arena to join or an unfinished arena to open its setup menu with edit permission.
+
+```bash
+/oitc list
+```
+
+---
+
+## Edit Command
+
+Use `oitc.arena.edit` to open the [setup menu](/one-in-the-chamber/arena-setup/). Leave your current game and make sure the target arena is empty before editing it.
+
+```bash
+/oitc edit <arena_id>
+/oitc edit courtyard
+```
+
+Set the lobby, at least two distinct spawns and the exit. Choose the player limits and kill target, then select the rocket to register the map.
+
+<GameScreenshot src="/images/one-in-the-chamber/ready.webp" width={664} height={144} alt="Registration Complete for courtyard, with the link to join the game." />

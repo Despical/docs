@@ -3,6 +3,8 @@ title: "arenas.yml"
 description: "Inspect a saved OITC map, location format, arena settings, registration checks and record reset behavior."
 ---
 
+import GameScreenshot from "../../../../components/GameScreenshot.astro";
+
 import { Aside } from "@astrojs/starlight/components";
 
 The [arena editor](/one-in-the-chamber/arena-setup/) writes `plugins/OITC/arenas.yml`. Every top-level key is an arena ID. New installations start with an empty file.
@@ -11,9 +13,11 @@ The [arena editor](/one-in-the-chamber/arena-setup/) writes `plugins/OITC/arenas
     Stop the server and back up the file before editing by hand. A running server saves its in-memory arenas when you close the editor or shut down.
 </Aside>
 
+---
+
 ## One sample map
 
-The example uses a flat test world with a surface at Y -60. Replace **every** location with a safe position in your own world before registering a map.
+Replace each location with a safe position in your own world before registering the map.
 
 ```yaml
 courtyard:
@@ -41,14 +45,42 @@ courtyard:
   music-end-continue: true
 ```
 
+---
+
 ## Registration checks
 
 Locations use `world, x, y, z, yaw, pitch`. The lobby and end location must be available. Use at least two spawns on separate blocks in the same world. Keep the minimum at 2 or more, the maximum at least as high as the minimum and the target positive.
 
 OITC skips entries with unavailable saved locations so the original coordinates survive a save. Load the missing world before OITC, then restart. For an incomplete map that appears in `/oitc list`, fix the missing settings in `/oitc edit courtyard` and register it.
 
+---
+
 ## Records
 
 `record-holder` and `record-score` belong to the map. The personal scores that feed its [leaderboard](/one-in-the-chamber/placeholders/leaderboard/) live in player storage. Use **Reset Arena Records** in the editor and confirm to clear both kinds of record for that map. Lifetime stats and records for other arenas remain in place.
 
 Set map-specific tracks from the [music menu](/one-in-the-chamber/features/music/) and link [join signs](/one-in-the-chamber/configuration/signs/) in game.
+
+---
+
+## Map details and player limits
+
+| Key | Purpose |
+| --- | --- |
+| `ready` | Registration status. Use the rocket in the editor to run the checks before opening a map. |
+| `map-name`, `map-author`, `map-difficulty` | Display values for the map. Renaming a map leaves its command ID unchanged. |
+| `lobby`, `end` | Waiting area and return location. Yaw and pitch preserve the direction the player faces. |
+| `spawns` | Starting and respawn positions. OITC favors points farther away from opponents. |
+| `min-players`, `max-players` | Start threshold and capacity. Defaults are 2 and 12. |
+| `winning-score` | Kills needed for an immediate win. At the time limit, the highest score wins. |
+| `signs` | Linked sign locations. Add them in game with **Create Arena Sign**. |
+
+<GameScreenshot src="/images/one-in-the-chamber/map-details.webp" width={496} height={392} alt="Map Details with Courtyard as the name, Despical as the author and Normal difficulty." />
+
+---
+
+## Per-arena switches
+
+Use **Configure Player Settings** to toggle `arena-scoreboard-enabled`, `arena-bossbar-enabled`, `arena-trails-enabled` and `arena-spectator-join-enabled`. The first three require their corresponding global switches. Turning off spectator entry stops late joins during play.
+
+The potion menu writes `arena-potion-effects`. Players receive the selected effects at the start and on respawn. For music, `music-lobby-song`, `music-game-song` and `music-end-song` select tracks. Enable `music-game-continue` or `music-end-continue` to keep the same song playing across that transition.

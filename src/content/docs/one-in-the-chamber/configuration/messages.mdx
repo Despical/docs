@@ -3,7 +3,13 @@ title: "messages.yml"
 description: "Customize OITC chat, kill messages, countdown announcements, titles and end-of-match results with Adventure MiniMessage."
 ---
 
+import GameScreenshot from "../../../../components/GameScreenshot.astro";
+
 The file supports Adventure MiniMessage tags, gradients, hover text and clickable commands. Keep the YAML keys and variable names unchanged when translating the values. Save as UTF-8 and use `/oitc reload`.
+
+<GameScreenshot src="/images/one-in-the-chamber/shortcuts.webp" width={420} height={36} alt="Clickable Play, Stats and Help shortcuts in the OITC chat menu." />
+
+---
 
 ## Example kill message
 
@@ -13,6 +19,8 @@ melee-kill: "<green>⚔ <white>%player% <gray>caught <white>%victim% <aqua>%scor
 ```
 
 Kill messages have `%player%`, `%victim%`, `%score%`, `%target%` and `%streak%`. Match chat uses `%sender%` and `%message%`. Player chat is inserted as a text component. The plugin supplies values per message, so keep variables within the section that provides them.
+
+---
 
 ## Countdown announcements
 
@@ -27,16 +35,39 @@ ticker:
       - "sound:BLOCK_NOTE_BLOCK_HAT,1,1"
 ```
 
+---
+
 ## Results and links
 
 Change `game-over` for the winner and loser titles. The message `scoreless-round` handles draws. The `summary-message` section displays three names. Hover text uses the participant's kills and deaths. Start a centered list line with `%no_center%` to skip centering.
 
 For a private preview, use the [debug component command](/one-in-the-chamber/commands/debug/). Menu labels are under [menu/](/one-in-the-chamber/configuration/menus/).
 
-## Default file
+---
 
-<details>
-<summary>Show messages.yml from OITC 3.0</summary>
+## Choose a message group
+
+| Keys | Where players see them |
+| --- | --- |
+| `welcome`, `first-arena`, `help-message` | Main shortcuts, initial setup and player help. Keep the click actions when translating links. |
+| `admin-help-message`, `debug-help-message` | Staff help, subject to command permissions. |
+| `waiting-for-players`, `player-joined`, `player-left` | Lobby updates before the countdown. |
+| `game-starting-in`, `no-enough-players`, `game-started` | Countdown, cancellation and round start. |
+| `kill-confirmation`, `kill-streak`, `spawn-protection` | Combat feedback for the player involved. |
+| `chat-format`, `death-chat-format` | Participant and spectator chat when formatting is enabled. |
+| `play-again`, `stats-menu` | Replay and statistics feedback. Inventory titles and item names use the menu files. |
+| `created-arena`, `setup`, `delete-confirmation` | Builder actions. Preserve arena IDs and clickable commands. |
+| `inventory-save-failed`, `inventory-restore-failed` | [Recovery errors](/one-in-the-chamber/configuration/other-files/#player-recovery). Keep the instructions for contacting staff. |
+
+---
+
+## Preview a translation
+
+With debug commands enabled, run `/oitc debug component --path=arena-full` in game. Check the colors and spacing, then test a full lobby for values supplied by the game.
+
+---
+
+## Default file
 
 ```yaml
 # ==================================================================
@@ -386,7 +417,3 @@ start-command:
   no-players: "<#FFCA28>⚠ <#BDBDBD>Can not start: <#FFD54F>No players <#BDBDBD>are currently in the arena!"
   started: "<#00E676>✔ <#BDBDBD>The game has been <gradient:#00E676:#69F0AE>successfully started.</gradient>"
 ```
-
-</details>
-
-[View on GitHub](https://github.com/Despical/OITC/blob/main/src/main/resources/messages.yml)

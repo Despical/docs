@@ -24,6 +24,8 @@ Open the default six-row menu with `/oitc stats` or `/oitc stats Alex`. The main
     </TabItem>
 </Tabs>
 
+---
+
 ## Main menu variables
 
 - Identity uses `%player%` for the viewer and `%target%` for the profile.
@@ -32,10 +34,26 @@ Open the default six-row menu with `/oitc stats` or `/oitc stats Alex`. The main
 
 The arena template uses `%best_score%`. Leaderboard rows use `%rank%`, `%player%` and `%score%`. Keep navigation items within the configured row count. Use the [leaderboard placeholders](/one-in-the-chamber/placeholders/leaderboard/) to display rankings outside the menu.
 
-## Default file
+---
 
-<details>
-<summary>Show menu/stats-menu.yml from OITC 3.0</summary>
+## Profile layout
+
+| Slots | Content |
+| --- | --- |
+| 13 and 22 | `player_head` and the `view_arenas` shortcut. |
+| 29–33 | Games played, wins, losses, current win streak and longest win streak. Keep the internal spelling `loses`. |
+| 38–42 | Kills, deaths, highest score, shots and best kill streak. Arrow kills share the shots tooltip. |
+| 45, 49 and 53 | Previous page, back and next page in the records view. |
+
+---
+
+## Arena entries
+
+`arena_template` uses `%arena%` in its name. Set `no-record` for an unplayed map and `empty-leaderboard` for an empty ranking. The top three rows use `color-1`, `color-2` and `color-3`. Keep `%color%` in `leaderboard-entry` to use those colors. Use `leaderboard-player-entry` to highlight the player's own result.
+
+---
+
+## Default file
 
 ```yaml
 # =============================================================== #
@@ -209,7 +227,3 @@ items:
     color-2: "<#E0E0E0>"
     color-3: "<#CD7F32>"
 ```
-
-</details>
-
-[View on GitHub](https://github.com/Despical/OITC/blob/main/src/main/resources/menu/stats-menu.yml)

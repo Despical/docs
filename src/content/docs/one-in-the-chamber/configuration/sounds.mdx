@@ -14,10 +14,31 @@ Change `sounds.kill` for the killer's confirmation and `sounds.respawn` for a pl
 
 Run `/oitc reload` and check the server log for invalid names. Use [messages.yml](/one-in-the-chamber/configuration/messages/) for timed countdown sounds and [Arena Music](/one-in-the-chamber/features/music/) for optional per-phase tracks.
 
-## Default file
+---
 
-<details>
-<summary>Show sounds.yml from OITC 3.0</summary>
+## Adjust one cue
+
+For a quieter kill confirmation, lower `sounds.kill.volume`. To silence the return to combat independently, set `sounds.respawn.enabled` to `false`. Keep the other sound fields so you can turn playback back on later.
+
+```yaml
+sounds:
+  kill:
+    enabled: true
+    sound: ENTITY_ARROW_HIT_PLAYER
+    volume: 0.4
+    pitch: 1.0
+  respawn:
+    enabled: false
+    sound: ENTITY_ENDERMAN_TELEPORT
+    volume: 0.45
+    pitch: 1.4
+```
+
+Score a kill and then respawn to check both cues. If they are silent, check the client's sound settings and the identifiers in the server log.
+
+---
+
+## Default file
 
 ```yaml
 # One in the Chamber • volume and pitch are independent for each sound.
@@ -33,7 +54,3 @@ sounds:
     volume: 0.45
     pitch: 1.4
 ```
-
-</details>
-
-[View on GitHub](https://github.com/Despical/OITC/blob/main/src/main/resources/sounds.yml)

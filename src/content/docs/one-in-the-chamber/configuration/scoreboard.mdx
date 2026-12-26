@@ -8,6 +8,8 @@ import GameScreenshot from "../../../../components/GameScreenshot.astro";
 
 The sidebar is enabled globally in [config.yml](/one-in-the-chamber/configuration/config/) and per map in **Configure Player Settings**. Disable it if your existing sidebar plugin provides the whole display.
 
+---
+
 ## Layouts
 
 Use `waiting`, `starting-half`, `starting`, `starting-full`, `in-game` and `ending` to customize each stage. A layout contains a MiniMessage `title` and a `lines` list. Use an empty string for spacing.
@@ -20,6 +22,8 @@ Use `waiting`, `starting-half`, `starting`, `starting-full`, `in-game` and `endi
         <GameScreenshot src="/images/one-in-the-chamber/sidebar-playing.webp" width={252} height={182} alt="The in-game sidebar shows kills, deaths, streak, the leading player and three participants." />
     </TabItem>
 </Tabs>
+
+---
 
 ## Line variables
 
@@ -42,10 +46,24 @@ in-game:
 
 Use `/oitc reload` to rebuild the sidebar. For a display owned by another plugin, see [PlaceholderAPI](/one-in-the-chamber/placeholders/general/).
 
-## Default file
+---
 
-<details>
-<summary>Show scoreboard.yml from OITC 3.0</summary>
+## Which layout is active?
+
+| Layout | Condition |
+| --- | --- |
+| `waiting` | The lobby needs more players. |
+| `starting-half` | The countdown is active with the minimum reached and space left. |
+| `starting-full` | The countdown is active at capacity. |
+| `starting` | Base countdown layout when neither population condition applies. |
+| `in-game` | The match is running. Values such as `%kills%` are specific to each player. |
+| `ending` | The results are visible before players leave or play again. |
+
+If changing `starting` appears to do nothing, edit `starting-half` and `starting-full` as well. Keep the personal kill count on the sidebar and use the [boss bar](/one-in-the-chamber/configuration/bossbar/) for shared progress.
+
+---
+
+## Default file
 
 ```yaml
 # =============================================================== #
@@ -160,7 +178,3 @@ ending:
     - ""
     - "<#E6E6E6>Returning in <#00FF95>%timer%s"
 ```
-
-</details>
-
-[View on GitHub](https://github.com/Despical/OITC/blob/main/src/main/resources/scoreboard.yml)

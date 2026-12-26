@@ -15,3 +15,15 @@ All four menus live under `plugins/OITC/menu/`. Keep the internal item keys when
 </CardGrid>
 
 Reload after changes, then close and reopen the relevant inventory. To change the weapons and replay item, use [items.yml](/one-in-the-chamber/configuration/items/).
+
+---
+
+## Rows and slots
+
+A three-row inventory has slots 0–26. Slot 13 is the middle of the second row. A six-row inventory ends at 53. When reducing `rows`, move the navigation buttons inside the new range first.
+
+---
+
+## Item appearance
+
+Use `material` for the item type, `name` for its label and `lore` for hover text. Keep the placeholders unique to each menu. For example, `%target%` identifies a player in the teleporter and `%speed_level%` reports the spectator's flight speed. The setup menu assigns its positions in code.

@@ -3,20 +3,51 @@ title: "Debug Commands"
 description: "Enable OITC debugging and test the countdown, group joins, MiniMessage formatting and event timings on a staging server."
 ---
 
-Enable `debug: true` in `config.yml` and restart. Grant `oitc.debug` only to trusted operators. Run these checks on a test arena because timer changes and joins affect real rounds.
+Set `debug: true` in [config.yml](/one-in-the-chamber/configuration/config/) and restart. Grant `oitc.debug` to trusted staff or assign individual nodes. The group includes `oitc.debug.tabcompleter`. Use a test arena because these commands can change a live match.
 
-| Command | Permission | Result |
-| --- | --- | --- |
-| `/oitc debug join courtyard --players=Alex,Sam` | `oitc.debug.join` | Attempts to join the sender and the listed online players through the usual arena checks. |
-| `/oitc debug timer courtyard 5` | `oitc.debug.timer` | Sets the current phase to five seconds remaining. In a game you can omit the arena ID. |
-| `/oitc debug component <gold>Ready` | `oitc.debug.component` | Renders a MiniMessage component for the sender. |
-| `/oitc debug component --path=arena-full` | `oitc.debug.component` | Previews a configured message. |
-| `/oitc debug dump` | `oitc.debug.dump` | Prints the event timing report. |
+---
 
-## Test an end condition
+## Join Command
 
-1. Start a match with two players. Score a single kill, then set the timer to five seconds.
-2. Verify that the leader wins at zero and both players get their original inventories back.
-3. Repeat without a kill to verify the draw message. Inspect `/oitc stats` after each match.
+With `oitc.debug.join`, join a lobby in game and optionally bring other online players. Separate names with commas. Normal arena checks apply to each player.
 
-Enable `event-profiling.enabled` to gather event timing data. Use `event-profiling.verbose` only while investigating an issue. Turn off debugging and restart when testing is complete.
+```bash
+/oitc debug join <arena_id> [--players=name1,name2]
+/oitc debug join courtyard --players=Alex,Sam
+```
+
+---
+
+## Timer Command
+
+Players with `oitc.debug.timer` can set the seconds left in the current phase. Omit the ID when playing in that arena.
+
+```bash
+/oitc debug timer [arena_id] <seconds>
+/oitc debug timer courtyard 5
+```
+
+Score one kill before setting the timer. At zero the leader should win. Repeat with no kills to test the draw, then check both inventories and `/oitc stats`.
+
+---
+
+## Component Command
+
+Use `oitc.debug.component` in game to preview MiniMessage formatting or read a message from [messages.yml](/one-in-the-chamber/configuration/messages/). Only the sender sees the result.
+
+```bash
+/oitc debug component <gold>Ready
+/oitc debug component --path=arena-full
+```
+
+---
+
+## Dump Command
+
+Enable `event-profiling.enabled` to collect listener timings. With `oitc.debug.dump`, print the report after reproducing the issue.
+
+```bash
+/oitc debug dump
+```
+
+Set `event-profiling.verbose` only for a short test to log individual calls. Turn off profiling and debugging, then restart when finished.

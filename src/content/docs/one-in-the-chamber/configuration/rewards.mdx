@@ -5,6 +5,8 @@ description: "Reward kills, milestones, wins, arena records and participation wi
 
 OITC reads command lists from `plugins/OITC/rewards.yml`. The examples in the default file are commented out. You can use vanilla commands for a first test. An economy payout needs a compatible economy command on your server.
 
+---
+
 ## First test
 
 Edit the existing sections and reload. The following example sends a message at five kills and congratulates the winner. Keep only one copy of each YAML key.
@@ -20,6 +22,8 @@ first-place:
 ```
 
 Commands run from the console on the next tick. Use `p:` to run a command as the online player with their normal permissions. Configure only commands you trust. A leading slash is optional.
+
+---
 
 ## Reward triggers
 
@@ -38,6 +42,8 @@ Commands run from the console on the next tick. Use `p:` to run a command as the
 
 Spectators have no participant rewards. An administrative stop skips completion rewards. Commands already earned while playing can still run.
 
+---
+
 ## Kill bonus
 
 With an interval of 5 and an amount of 10, 12 kills earn 20 units at the end of the match. The example assumes your economy plugin provides `eco give`.
@@ -50,14 +56,30 @@ kill-bonus:
     - "eco give %player% %reward-amount%"
 ```
 
+---
+
 ## Reward variables
 
 Use `%player%`, `%uuid%`, `%arena%`, `%players%`, `%players-left%`, `%timer%`, `%kills%`, `%deaths%`, `%kill-streak%`, `%victim%`, `%placement%`, `%wins%`, `%games-played%`, `%win-streak%`, `%personal-best%`, `%personal-arena-best%`, `%arena-record%`, `%threshold%` and `%reward-amount%`. Values are captured when the event happens. Placement is 0 outside the podium.
 
-## Default file
+---
 
-<details>
-<summary>Show rewards.yml from OITC 3.0</summary>
+## Milestones and overlapping rewards
+
+Set `enabled: false` to disable reward execution without losing your command lists. For an exact milestone, put commands under the number in `thresholds`. An interval bonus pays for each completed group of kills.
+
+```yaml
+total-wins-milestone:
+  thresholds:
+    10:
+      - "tell %player% You reached %threshold% wins!"
+```
+
+A winning archer can trigger `game-end`, `first-place`, `flawless-win` and a record reward in one match. Test with chat messages before assigning currency. If each kill should pay once, put the base payment in `player-kill` and reserve `arrow-kill` for an extra archery bonus.
+
+---
+
+## Default file
 
 ```yaml
 # One in the Chamber • command rewards
@@ -147,7 +169,3 @@ games-played-milestone:
     100:
       # - 'tell %player% Reached %threshold%!'
 ```
-
-</details>
-
-[View on GitHub](https://github.com/Despical/OITC/blob/main/src/main/resources/rewards.yml)

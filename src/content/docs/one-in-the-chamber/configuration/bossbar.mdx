@@ -26,12 +26,27 @@ Set `enabled: true` and turn on **Game BossBar** for the arena in the editor. Ea
 
 All viewers of one game share this bar. The title accepts `%players%`, `%min_players%`, `%timer%`, `%formatted_timer%`, `%leader%`, `%leader_score%` and `%target%`. Personal stats belong on the [sidebar](/one-in-the-chamber/configuration/scoreboard/).
 
-Use `PROGRESS` for a solid bar or `NOTCHED_6`, `NOTCHED_10`, `NOTCHED_12` or `NOTCHED_20` for segments. The available colors are listed below.
+Use `PROGRESS` for a solid bar or `NOTCHED_6`, `NOTCHED_10`, `NOTCHED_12` or `NOTCHED_20` for segments. Set `color` to `PINK`, `BLUE`, `RED`, `GREEN`, `YELLOW`, `PURPLE` or `WHITE`.
+
+---
+
+## Change the active round
+
+Set `states.in-game.title` to show the current leader and `overlay` to split the target into equal segments. With a target of 25, five kills fill two of ten segments.
+
+```yaml
+states:
+  in-game:
+    title: "<gold>%leader% <white>%leader_score%/%target% <gray>· %formatted_timer%"
+    overlay: NOTCHED_10
+    color: YELLOW
+```
+
+If the bar appears in the lobby and disappears during play, check the active title first. If it never appears, check both `enabled` and `arena-bossbar-enabled`.
+
+---
 
 ## Default file
-
-<details>
-<summary>Show bossbar.yml from OITC 3.0</summary>
 
 ```yaml
 # ======================================================== #
@@ -78,7 +93,3 @@ states:
     overlay: PROGRESS
     color: PURPLE
 ```
-
-</details>
-
-[View on GitHub](https://github.com/Despical/OITC/blob/main/src/main/resources/bossbar.yml)

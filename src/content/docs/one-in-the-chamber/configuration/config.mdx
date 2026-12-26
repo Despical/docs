@@ -3,7 +3,11 @@ title: "config.yml"
 description: "Choose OITC storage, combat, arrow trail, timer, chat and command settings with the full 3.0 default file."
 ---
 
+import GameScreenshot from "../../../../components/GameScreenshot.astro";
+
 The main file is `plugins/OITC/config.yml`. Change one setting at a time and use `/oitc reload` for gameplay and display settings. Restart after changing storage, the arena tick period or debug registration.
+
+---
 
 ## Storage and timing
 
@@ -19,17 +23,57 @@ The main file is `plugins/OITC/config.yml`. Change one setting at a time and use
 | `time-settings.full-game-starting-time` | 5 | Shorter countdown for a full lobby. |
 | `time-settings.ending-time` | 7 | Time to review the result or opt into a rematch. |
 
+The default lobby starts counting down at two players. A join at 80% of capacity (rounded down, 9 of 12) caps the remaining time at ten seconds. A full lobby caps it at five. A shorter timer stays short. Dropping below the minimum sends the lobby back to waiting.
+
 The winning score is [per arena](/one-in-the-chamber/configuration/arenas/). Use the editor to change it. For a shorter session, try a 10-kill target and a 300-second match.
 
-## Combat and display
+---
 
-Set [spawn protection and healing](/one-in-the-chamber/features/combat/) under `combat`. The [arrow trail](/one-in-the-chamber/features/arrow-trails/) section controls the shared particle settings. Each arena also has switches for the sidebar, boss bar, spectator entry and arrow trail.
+## Combat and respawns
 
-Keep `scoreboard-enabled` on to use the built-in sidebar. `name-tags-hidden` hides player name tags. `level-bar-timer` puts the countdown on the experience level display. `instant-leave` lets the bed skip the normal three-second delay.
+| Key | Default | Effect |
+| --- | --- | --- |
+| `combat.spawn-protection` | `2` | Seconds of immunity after respawn. Attacking ends protection immediately. Set 0 to disable it. |
+| `combat.heal-on-kill` | `false` | Restore the killer to full health after a kill. |
+| `combat.regeneration` | `false` | Allow players to regain health during combat. |
+
+For fast matches, keep regeneration off and enable healing on kill. [Spawn placement](/one-in-the-chamber/features/combat/) also affects how quickly a returning player can be targeted.
+
+---
+
+## Arrow trails
+
+<GameScreenshot src="/images/one-in-the-chamber/arrow-toggle.webp" width={390} height={156} alt="The Arrow Trails tooltip shows the map switch enabled and points to config.yml for the effect." />
+
+| Key | Default | Effect |
+| --- | --- | --- |
+| `arrow-trail.enabled` | `true` | Enable trails on maps with **Arrow Trails** turned on in the editor. |
+| `arrow-trail.particle` | `END_ROD` | Particle without extra data. [Compare four effects](/one-in-the-chamber/features/arrow-trails/). |
+| `arrow-trail.count` | `2` | Particles per update, from 1 to 10. |
+| `arrow-trail.interval` | `1` | Ticks between updates, from 1 to 10. A longer interval spaces the trail out. |
+
+---
+
+## Display and leaving
+
+| Key | Default | Effect |
+| --- | --- | --- |
+| `scoreboard-enabled` | `true` | Show the [sidebar](/one-in-the-chamber/configuration/scoreboard/) on maps with the scoreboard enabled. |
+| `name-tags-hidden` | `false` | Hide player name tags during a match. |
+| `level-bar-timer` | `false` | Show the countdown in the experience level display. |
+| `instant-leave` | `false` | Skip the three-second delay on the bed. `/oitc leave` always exits immediately. |
+
+---
 
 ## Chat and commands
 
-`chat-settings.separate-chat` keeps match chat inside its arena. `disable-chat-in-game` silences it. The message templates are in [messages.yml](/one-in-the-chamber/configuration/messages/).
+| Key | Default | Effect |
+| --- | --- | --- |
+| `chat-settings.enable-formatting` | `true` | Use the participant and spectator templates in [messages.yml](/one-in-the-chamber/configuration/messages/). |
+| `chat-settings.separate-chat` | `true` | Keep each arena's messages separate from server chat. |
+| `chat-settings.disable-chat-in-game` | `false` | Prevent active players from sending chat messages. |
+| `chat-settings.dead-chat-visible-to-alive` | `false` | Let participants read spectator chat. |
+| `command-settings.disable-commands-while-playing` | `true` | Restrict arena commands to `command-settings.allowed-commands`. |
 
 To allow one extra command while playing, add it to the existing allowlist. Include the aliases your players use. A listed root such as `msg` allows its arguments. An entry such as `oitc stats` allows that subcommand with optional arguments.
 
@@ -46,10 +90,20 @@ command-settings:
 
 Grant `oitc.commandblock.bypass` only to staff who need unrestricted commands during matches. Leave [debugging and profiling](/one-in-the-chamber/commands/debug/) off in normal operation.
 
-## Default file
+---
 
-<details>
-<summary>Show config.yml from OITC 3.0</summary>
+## Diagnostics
+
+| Key | Default | Effect |
+| --- | --- | --- |
+| `update-notifier` | `false` | Check for newer releases on startup. |
+| `debug` | `false` | Register the [debug commands](/one-in-the-chamber/commands/debug/) on startup. |
+| `event-profiling.enabled` | `false` | Measure how long OITC event listeners take. |
+| `event-profiling.verbose` | `false` | Log each measured call. Turn it off after reproducing the issue. |
+
+---
+
+## Default file
 
 ```yaml
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -168,7 +222,3 @@ event-profiling:
   # This can spam the console heavily, so only enable it for short debugging sessions.
   verbose: false
 ```
-
-</details>
-
-[View on GitHub](https://github.com/Despical/OITC/blob/main/src/main/resources/config.yml)

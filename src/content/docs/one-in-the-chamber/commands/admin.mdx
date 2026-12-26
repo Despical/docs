@@ -3,33 +3,64 @@ title: "Admin Commands"
 description: "Start, stop, moderate and reload OITC games, with examples for console and in-game staff."
 ---
 
-The `oitc.admin` group includes the staff commands, arena management, sign removal and the command restriction bypass. Operators receive these by default.
+Operators have `oitc.admin` by default. It includes staff commands, [arena management](/one-in-the-chamber/commands/arena/), sign removal and the command restriction bypass. In the server console, omit the leading slash and specify the arena ID.
 
-| Command | Permission | Purpose |
-| --- | --- | --- |
-| `/oitc start [arena]` | `oitc.admin.start` | Starts a waiting or starting game with at least one player. |
-| `/oitc stop [arena]` | `oitc.admin.stop` | Cancels the round and restores players. The stop itself awards no win or loss. |
-| `/oitc kick <player>` | `oitc.admin.kick` | Removes a player from their game and returns them to its end location. Run this in game. |
-| `/oitc reload` | `oitc.admin.reload` | Rereads settings, item definitions, messages, timed announcements, rewards, signs, boss bars, scoreboards, sounds and trails. |
+---
 
-If you are in a game, `start` and `stop` default to the current arena. From the server console include the arena ID and omit the leading slash.
+## Start Command
 
-```text
+Staff with `oitc.admin.start` can start a waiting or counting-down arena with at least one player. Omit the ID in game to use your own arena.
+
+```bash
+/oitc start [arena_id]
 oitc start courtyard
-oitc stop courtyard
-oitc reload
 ```
+
+The separate `oitc.command.start` node controls the tab suggestion. Grant `oitc.admin.start` to let the player execute the command.
+
+---
+
+## Stop Command
+
+Use `oitc.admin.stop` to cancel a round and restore its players. Without an ID the command uses the sender’s arena. A forced stop awards no win, loss or completion reward.
+
+```bash
+/oitc stop [arena_id]
+oitc stop courtyard
+```
+
+Check `/oitc list` before starting maintenance. Rewards already earned during play can still run.
+
+---
+
+## Kick Command
+
+In game, staff with `oitc.admin.kick` can remove a participant from their current game. The player returns to the exit with their saved inventory.
+
+```bash
+/oitc kick <player>
+/oitc kick Alex
+```
+
+---
+
+## Reload Command
+
+With `oitc.admin.reload`, apply changes to the main settings, items, messages, countdowns, rewards, signs, boss bars, scoreboards, sounds and arrow trails.
+
+```bash
+/oitc reload
+```
+
+Reopen menus to see new labels. Restart for storage, optional plugins, world loading, debug commands or the arena scheduler period. Stop the server before editing `arenas.yml` by hand.
+
+---
 
 ## Other permissions
 
-| Permission | Who should have it |
+| Permission | Access |
 | --- | --- |
-| `oitc.admin.help` | Staff who need the administrator section of help. |
-| `oitc.sign.break` | Builders who remove [linked signs](/one-in-the-chamber/configuration/signs/). |
-| `oitc.commandblock.bypass` | Staff who need restricted commands during a match. |
-| `oitc.command.start` | Staff who should see start in tab completion. Execution uses `oitc.admin.start`. |
-| `oitc.*` | Full administrators, including [debug access](/one-in-the-chamber/commands/debug/). |
-
-## When to restart
-
-Restart after changing storage, optional plugins, world loading, debug command registration or the arena scheduler period. The editor writes arena changes itself. For manual changes to `arenas.yml`, stop the server first.
+| `oitc.admin.help` | Administrator section of `/oitc help`. |
+| `oitc.sign.break` | Removal of [linked signs](/one-in-the-chamber/configuration/signs/). |
+| `oitc.commandblock.bypass` | Unrestricted commands during a match. |
+| `oitc.*` | All plugin permissions, including [debugging](/one-in-the-chamber/commands/debug/). |

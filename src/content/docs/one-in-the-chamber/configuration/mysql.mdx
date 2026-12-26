@@ -7,11 +7,13 @@ import { Aside } from "@astrojs/starlight/components";
 
 The default [flat-file storage](/one-in-the-chamber/configuration/other-files/) needs no database. Use a dedicated MySQL database and an account restricted to the OITC schema if you prefer SQL storage.
 
+---
+
 ## Connect
 
 1. Stop the server. Back up `data/stats.yml` and the existing database.
 2. Create a database and an account that can read, insert and update rows and create or alter the plugin table.
-3. Configure `address`, `user` and `password` in `plugins/OITC/mysql.yml`. Use your host's connection parameters for a remote database. The example below targets a local instance.
+3. Configure `address`, `user` and `password` in `plugins/OITC/mysql.yml`. Use your host's connection parameters for a remote database.
 4. Set `database: mysql` in [config.yml](/one-in-the-chamber/configuration/config/), then restart. Check for connection errors before letting players join.
 5. Play one round with test accounts. Compare `/oitc stats` before and after a restart.
 
@@ -28,14 +30,29 @@ test-on-startup: true
     Changing the storage mode does not copy statistics between flat files and MySQL. Keep your backups and database credentials private.
 </Aside>
 
+---
+
 ## Connection checks
 
 Use letters, digits and underscores in table names. If initialization fails, check the connection settings, schema and account permissions in the server log, then restart. Players must finish loading their data before joining.
 
-## Default file
+---
 
-<details>
-<summary>Show mysql.yml from OITC 3.0</summary>
+## Connection fields
+
+| Field | Purpose |
+| --- | --- |
+| `address` | JDBC URL with the database host, port and schema. Use the connection parameters supplied by your host. |
+| `user`, `password` | Credentials for the plugin account. Quote values containing YAML punctuation. |
+| `stats-table` | Active player table. The default is `oitc_stats_v3`. Use 1–64 letters, digits or underscores. |
+| `legacy-stats-table` | Optional source table for existing statistics. Leave it empty for a new server. It must differ from the active table. |
+| `test-on-startup` | The template includes this flag. Storage initialization still needs a working connection to prepare the table. |
+
+Use a separate active table for each independent set of rankings. Changing `stats-table` changes where OITC reads and writes scores.
+
+---
+
+## Default file
 
 ```yaml
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -78,7 +95,3 @@ legacy-stats-table: ""
 # If the connection fails, a detailed error will be logged.
 test-on-startup: true
 ```
-
-</details>
-
-[View on GitHub](https://github.com/Despical/OITC/blob/main/src/main/resources/mysql.yml)

@@ -13,8 +13,22 @@ The plugin creates its working files in `plugins/OITC/`. Back up this directory 
 | `menu/` | [Editor, stats and spectator menus](/one-in-the-chamber/configuration/menus/). |
 | `musics/` | Your optional [NoteBlockAPI tracks](/one-in-the-chamber/features/music/). |
 
+---
+
 ## Player recovery
 
 Before applying a kit, OITC saves the player's inventory, selected slot, effects, health, experience, game mode and flight preferences. A pending snapshot blocks another entry until recovery succeeds. Normal departures restore the player at the arena exit. If a snapshot survives a restart, OITC checks for it on the player's next login.
 
 If recovery fails, keep the snapshot and review the server log. Check write access, available disk space, world loading and the server version. After fixing the cause, have the player reconnect. Avoid editing the encoded inventory data or deleting pending snapshots.
+
+---
+
+## Backups
+
+Keep `arenas.yml` and the active statistics store together. A map stores the arena record while player data stores each personal best. With [MySQL](/one-in-the-chamber/configuration/mysql/), include a database backup. Keep the recovery directory with any pending player snapshots.
+
+---
+
+## Music directory
+
+Place `.nbs` files in `musics/` and restart to load the tracks. The [music menu](/one-in-the-chamber/features/music/) saves the selection per phase in the arena file.

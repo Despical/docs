@@ -18,10 +18,23 @@ While [spectating](/one-in-the-chamber/features/spectator-mode/), right-click **
 
 Keep enabled and disabled versions of each control in the same position so the item updates in place. Preferences are saved when the menu closes.
 
-## Default file
+---
 
-<details>
-<summary>Show menu/spectator-settings-menu.yml from OITC 3.0</summary>
+## Menu and hotbar slots
+
+`items.spectator-settings.slot` controls the hotbar opener. The slots for `night-vision-enabled`, `show-spectators-enabled`, `speed` and their disabled variants belong to the open inventory. `background-fill` occupies unused spaces.
+
+<GameScreenshot src="/images/one-in-the-chamber/spectator-kit.webp" width={372} height={85} alt="Spectator hotbar showing the compass, comparator, paper and bed." />
+
+---
+
+## Change the speed button
+
+Edit both `speed-disabled` and `speed`. Level 0 uses the disabled appearance. For the other levels, include `%speed_level%` in the lore so the viewer can see the current setting. This affects spectator flight. The editor's potion settings control player movement during combat.
+
+---
+
+## Default file
 
 ```yaml
 # =============================================================== #
@@ -97,7 +110,3 @@ items:
     lore:
       - "<#B0BEC5>Click to close this menu."
 ```
-
-</details>
-
-[View on GitHub](https://github.com/Despical/OITC/blob/main/src/main/resources/menu/spectator-settings-menu.yml)

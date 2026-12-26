@@ -3,19 +3,49 @@ title: "setup-menu.yml"
 description: "Customize the OITC arena editor, spawn controls, score target, arrow trail toggle, music items and registration messages."
 ---
 
-The setup menu opens with `/oitc edit <id>`. See the [interactive layout](/one-in-the-chamber/arena-setup/#explore-the-menu) before changing the file.
+import GameScreenshot from "../../../../../components/GameScreenshot.astro";
 
-- The home page uses a five-row inventory. Change its `title` and keep `%arena_id%` if you want to show the current map.
-- Use `game-locations`, `lobby`, `spawns` and `end` to label location controls. Keep the left-click, right-click and Shift-click instructions consistent with the action.
-- `player-amounts` and `winning-score` describe the rules page. The current numbers come from [arenas.yml](/one-in-the-chamber/configuration/arenas/).
-- `register-arena` includes the missing-setting message and the success link. Preserve `%option%`, `%arena_id%` and `%command%` in the appropriate templates.
+Open the [setup menu](/one-in-the-chamber/arena-setup/#explore-the-menu) with `/oitc edit <id>`. The five-row home page uses `title` and `%arena_id%`. Each entry under `items` controls the material, label and lore of a button. Positions and click actions are fixed in code.
 
-The editor defines button positions and actions in code. Change item appearance and wording in this file. Reopen the editor after `/oitc reload`.
+Keep `%option%`, `%arena_id%` and `%command%` in registration messages. Reopen the editor after `/oitc reload`.
+
+---
+
+## Locations and rules
+
+<GameScreenshot src="/images/one-in-the-chamber/setup-locations.gif" width={752} height={568} alt="The editor map opens the locations menu. The lodestone sets the lobby, the arrow adds spawns and the portal frame sets the exit." />
+
+| Item keys | Function |
+| --- | --- |
+| `game-locations`, `lobby`, `spawns`, `end` | Open the locations page and save the waiting, combat and exit positions. |
+| `player-amounts`, `min-player-amount`, `max-player-amount`, `winning-score` | Change lobby size and kill target. |
+| `arena-sign`, `map-name` | Link the sign in sight and edit map details. |
+| `register-arena` | Show missing requirements or the successful registration link. |
+| `arena-record-reset`, `confirm-arena-record-reset`, `cancel-arena-record-reset` | Start, confirm or cancel a map record reset. Give the two confirmation items distinct names. |
+
+---
+
+## Player settings and effects
+
+The `player-settings` book opens the scoreboard, boss bar, trail and spectator switches. Match the lore of `scoreboard-toggle`, `bossbar-toggle`, `trails-toggle` and `spectator-join-toggle` to the feature each one controls.
+
+<GameScreenshot src="/images/one-in-the-chamber/setup-effects.gif" width={752} height={568} alt="Choose the book, potion bottle, sugar and gold ingot in order to select Speed II." />
+
+The selector offers Speed, Jump Boost, Night Vision and Slow Falling. Use `potion-level-1` through `potion-level-3` for the level buttons. Keep the removal instructions in `selected-potion-effects`.
+
+---
+
+## Music and navigation
+
+<GameScreenshot src="/images/one-in-the-chamber/music.png" width={352} height={182} alt="The three discs select lobby, in-game and end-game music. Green dye below the last two discs indicates that continuation is enabled." />
+
+`music-lobby-selector`, `music-game-selector` and `music-end-selector` open the song list. Each continuation switch has enabled and disabled labels. `song-item` describes selection and preview, `song-no-selection` clears a track and `song-nbs-not-installed` explains the missing dependency.
+
+Use `music-previous-page`, `music-next-page` and `music-go-back` for song navigation. The other submenus use `go-back`.
+
+---
 
 ## Default file
-
-<details>
-<summary>Show menu/setup-menu.yml from OITC 3.0</summary>
 
 ```yaml
 # =============================================================== #
@@ -516,7 +546,3 @@ items:
     name: "<#FF5252><bold>Return to Main Menu"
     material: ARROW
 ```
-
-</details>
-
-[View on GitHub](https://github.com/Despical/OITC/blob/main/src/main/resources/menu/setup-menu.yml)
