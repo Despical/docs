@@ -1,0 +1,66 @@
+---
+title: "OITC API"
+description: "Use the One in the Chamber 3.0 Paper event API to integrate kill tracking, lobby access, statistics and round results."
+---
+
+The 3.0 API lives under `dev.despical.oitc`. Recompile any integration that used the 2.x `me.despical.oitc` package. See the [Javadocs](https://javadoc.despical.dev/one-in-the-chamber/) and [source](https://github.com/Despical/OITC/tree/main/src/main/java/dev/despical/oitc/api).
+
+## Compile against the plugin
+
+Use Java 25 in your Paper project. Download the [release JAR](https://github.com/Despical/OITC/releases/latest) to your project's `libs/` directory. Add it to the compile classpath alongside your Paper API dependency. The server provides OITC at runtime, so keep it out of your add-on JAR.
+
+```groovy
+dependencies {
+    compileOnly files('libs/one-in-the-chamber-3.0.0.jar')
+}
+```
+
+Declare the dependency in your add-on's `plugin.yml`. This example uses the class below in the default package. If you use a package, set `main` to the full class name.
+
+```yaml
+name: MatchLog
+main: MatchLog
+version: '1.0.0'
+api-version: '1.21.11'
+depend: [OITC]
+```
+
+## Log credited kills
+
+
+```java
+import dev.despical.oitc.api.event.player.PlayerKillEvent;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.plugin.java.JavaPlugin;
+
+public final class MatchLog extends JavaPlugin implements Listener {
+
+    @Override
+    public void onEnable() {
+        getServer().getPluginManager().registerEvents(this, this);
+    }
+
+    @EventHandler
+    public void onKill(PlayerKillEvent event) {
+        String arena = event.getGame().getArena().getId();
+        String weapon = event.isArrow() ? "arrow" : "melee";
+        getLogger().info("%s scored in %s with %s (%d)".formatted(
+            event.getPlayer().getName(), arena, weapon, event.getScore()
+        ));
+    }
+}
+```
+
+Compile the add-on, place both JARs in `plugins/` and restart. Play a round and check the log for the scorer, map, weapon and current score. A void death has no killer.
+
+## Choose an event
+
+| Integration | Events |
+| --- | --- |
+| Round lifecycle | [GameStartEvent](/one-in-the-chamber/api/game-events/game-start-event/), [GameEndEvent](/one-in-the-chamber/api/game-events/game-end-event/) and [GameStopEvent](/one-in-the-chamber/api/game-events/game-stop-event/) |
+| Transition policy | [GameStateChangeEvent](/one-in-the-chamber/api/game-events/game-state-change-event/) |
+| Player access | [PlayerJoinAttemptEvent](/one-in-the-chamber/api/player-events/player-join-attempt-event/) and [PlayerLeaveGameEvent](/one-in-the-chamber/api/player-events/player-leave-game-event/) |
+| Combat and stats | [PlayerKillEvent](/one-in-the-chamber/api/player-events/player-kill-event/) and [PlayerStatisticChangeEvent](/one-in-the-chamber/api/player-events/player-statistic-change-event/) |
+
+Use the [game](/one-in-the-chamber/api/game-events/game-event/) and [player](/one-in-the-chamber/api/player-events/player-event/) base classes in shared helpers. Register Bukkit listeners for the concrete events. Capture UUIDs, scores and arena IDs on the server thread before handing data to a background task. Keep file and network I/O out of a listener.

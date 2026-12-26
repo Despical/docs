@@ -1,0 +1,20 @@
+---
+title: "Arena Music"
+description: "Configure optional NoteBlockAPI playback using your own NBS files for lobby, match and end phases."
+---
+
+OITC runs silently apart from [game sounds](/one-in-the-chamber/configuration/sounds/) until you install NoteBlockAPI and choose tracks. The JAR ships without songs.
+
+## Add a track
+
+1. Install a compatible NoteBlockAPI build in the server's `plugins/` directory.
+2. Put your own authorized `.nbs` files in `plugins/OITC/musics/`. Use the lowercase extension and a distinct filename for each track.
+3. Restart and check the console for the number of songs loaded.
+4. Open `/oitc edit courtyard`, select **Arena Music** and choose the lobby, in-game or end phase.
+5. Right-click a track to preview it. Left-click to select it. Use the empty selection to clear that phase.
+
+## Change phases
+
+The lobby selection covers the waiting and starting phases. For uninterrupted playback, select the same file in consecutive phases and enable the corresponding continuation switch. Choosing a different song starts that song from the beginning. A phase without a track stops the previous one.
+
+After renaming or removing songs, restart and check the selected tracks in each arena. Missing songs and decoding failures appear in the server log.

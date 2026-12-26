@@ -1,0 +1,55 @@
+---
+title: "Getting Started"
+description: "Install OITC on a Paper server with Java 25, check the optional integrations and verify a first match."
+---
+
+import { Aside, Steps } from "@astrojs/starlight/components";
+
+Start with a Paper server, a safe arena map and two players. The JAR includes the game, setup menus and flat-file storage. Bring your own map.
+
+## Requirements
+
+| Component | Version or setting |
+| --- | --- |
+| Java | 25 |
+| Server | Paper 1.21.11 or 26.1 through 26.4.x, or a compatible Paper fork |
+| World | A loaded world with PvP allowed in the play area |
+| Setup account | Operator, or the [arena permissions](/one-in-the-chamber/commands/arena/) |
+| Storage | Write access to `plugins/OITC/` |
+
+<Aside type="caution" title="Already using OITC?">
+    Back up the 2.x JAR, plugin directory and database. Follow [Upgrading from 2.x](/one-in-the-chamber/upgrade/) before starting the server.
+</Aside>
+
+## Install
+
+<Steps>
+1. Stop the server. Check the Java version used by your host with `java -version`.
+2. Download `one-in-the-chamber-3.0.0.jar` from the [GitHub release](https://github.com/Despical/OITC/releases/latest). Place one copy in `plugins/`.
+3. Start the server and run `version OITC` in the console. Confirm that it reports 3.0.0. The plugin creates its files under `plugins/OITC/`.
+4. Join with an admin account, stand where the players should wait and run these two commands.
+
+   ```text
+   /oitc create courtyard
+   /oitc edit courtyard
+   ```
+
+5. Follow the [arena setup guide](/one-in-the-chamber/arena-setup/) to set the lobby, two spawns and an exit, then register the map.
+</Steps>
+
+## First match
+
+Run `/oitc join courtyard` from one account, then `/oitc join` from the other. After the countdown both players should receive a bow, a wooden sword and one arrow. Land a shot. The target should respawn and the shooter should receive a replacement arrow.
+
+For a short test, set **Winning Score** to 2 in the editor before joining. Reset it to 25 when you finish testing. See [Gameplay](/one-in-the-chamber/gameplay/) for round and replay rules.
+
+## Optional integrations
+
+| Integration | When to install it |
+| --- | --- |
+| [PlaceholderAPI](/one-in-the-chamber/placeholders/general/) | Display player, arena or leaderboard data elsewhere. |
+| [NoteBlockAPI](/one-in-the-chamber/features/music/) | Play your own `.nbs` tracks in the lobby, match or ending. |
+| [MySQL](/one-in-the-chamber/configuration/mysql/) | Store player statistics in a database. |
+| World manager | Load additional maps before OITC initializes. |
+
+Restart after installing integrations. For startup problems, check the [FAQ](/one-in-the-chamber/misc/faq/).

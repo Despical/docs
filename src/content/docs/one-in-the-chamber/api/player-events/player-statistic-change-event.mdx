@@ -1,0 +1,39 @@
+---
+title: "PlayerStatisticChangeEvent"
+description: "Fires before a changed statistic is stored on an OITC user."
+---
+
+`dev.despical.oitc.api.event.player.PlayerStatisticChangeEvent`
+
+Fires before a changed statistic is stored on an OITC user.
+
+The generic value type depends on the statistic. A listener can replace the value with one of the matching type. Cancellation keeps the old value. Initial loads and temporary resets bypass ordinary change notifications. Observe live scoring values carefully because cancelling those changes can affect a match.
+
+## Event contract
+
+Cancellable. Read `isCancelled()` and use `setCancelled(true)` when you intend to prevent the action.
+
+| Method | Result |
+| --- | --- |
+| `getStat()` | Typed statistic identifier. |
+| `getOldValue()` | Value before this change. |
+| `getNewValue()` | Proposed value. |
+| `setNewValue(T)` | Replaces the proposal for the current change. |
+
+The inherited methods are documented on [PlayerEvent](/one-in-the-chamber/api/player-events/player-event/).
+
+## Example
+
+Add this method to a registered Bukkit listener. Import `org.bukkit.event.EventHandler` and the event class above.
+
+```java
+@EventHandler(ignoreCancelled = true)
+public void onStat(PlayerStatisticChangeEvent<?> event) {
+    if (event.getStat() != dev.despical.oitc.stats.Statistics.WIN) return;
+
+    getLogger().info(event.getPlayer().getName() + " wins "
+        + event.getOldValue() + " -> " + event.getNewValue());
+}
+```
+
+[Full Javadoc](https://javadoc.despical.dev/one-in-the-chamber/dev/despical/oitc/api/event/player/PlayerStatisticChangeEvent.html) · [API setup](/one-in-the-chamber/api/oitc-api/)

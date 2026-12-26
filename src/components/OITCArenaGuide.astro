@@ -1,0 +1,145 @@
+---
+type Item = [number, string, string, string, string, string?];
+type Guide = { id: string; name: string; rows: number; items: Item[] };
+const back: Item = [35, "Back", "Return to the main editor.", "#9bb7d5", "M20 12H4M11 5l-7 7 7 7", "home"];
+
+const pages: Guide[] = [
+    {
+        id: "home", name: "Editor", rows: 5,
+        items: [
+            [10, "Manage Arena Locations", "Open this map first. Set the lobby, the player spawns and the end location.", "#5eead4", "M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16", "locations"],
+            [12, "Player Amounts & Target", "Choose how many players can join and how many kills it takes to win.", "#fcd34d", "M9 3v4M7 5h4M17 12v8M13 16h8M5 13v6M2 16h6M18 3l3 3-3 3-3-3z", "amounts"],
+            [14, "Create Arena Sign", "Place a sign and look at it before clicking. Players will be able to join this arena from that sign.", "#fdba74", "M3 4h18v12H3zM12 16v6M7 8h10M7 12h6"],
+            [16, "Configure Player Settings", "Open the book to control arrow trails, the HUD, potion effects and late spectator entry.", "#93c5fd", "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14", "settings"],
+            [28, "Set Map Name", "Enter a name, author and difficulty for the map. The arena ID stays the same.", "#e9d5ff", "M3 3h9l10 10-9 9L3 12zM8 7a1 1 0 1 0 0 2 1 1 0 0 0 0-2"],
+            [30, "Arena Music", "Select a track for each phase after installing NoteBlockAPI and adding your own songs.", "#fb7185", "M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3h3M21 16a3 3 0 1 1-3-3h3"],
+            [44, "Register the Arena", "Click the rocket once you have a lobby, two distinct spawns and an exit. The editor points out anything missing.", "#fbbf24", "M8 10Q14 2 21 3q1 7-7 13l-6-6zM9 10l-4 1-3 4 7-1M14 15l-1 7 4-3 1-5M8 17l-4 4M16 8l-1 1"],
+        ],
+    },
+    {
+        id: "locations", name: "Locations", rows: 4,
+        items: [
+            [11, "Set Lobby Location", "Stand in the waiting area and click. Shift-click to center on the block. Reopen the editor after moving.", "#93c5fd", "M12 22q8-9 8-13a8 8 0 0 0-16 0q0 4 8 13zM15 9a3 3 0 1 0-6 0 3 3 0 0 0 6 0"],
+            [13, "Player Spawns", "Left-click once per position. Move to a different block and repeat. Shift-left-click centers the spawn. Right-click undoes the most recent addition.", "#5eead4", "M4 20 20 4M14 4h6v6M9 15H4l-2 3h4v4l3-2z"],
+            [15, "Set End Location", "Stand at the exit and click. Players return here when they leave with their original inventory.", "#c4b5fd", "M13 4H4v16h9M10 12h12M17 7l5 5-5 5"],
+            back,
+        ],
+    },
+    {
+        id: "amounts", name: "Players & target", rows: 4,
+        items: [
+            [11, "Minimum Players", "The default is 2. Left-click increases the minimum and right-click reduces it. The editor keeps both limits in range.", "#a3e635", "M12 4v16M4 12h16"],
+            [13, "Maximum Players", "The default is 12. Right-click to reduce the capacity for a compact map. The supported editor range is 2 to 99.", "#fda4af", "M4 12h16"],
+            [15, "Winning Score", "The default is 25 kills. Left-click to add one, right-click to subtract one. Use 2 for a quick test match.", "#fcd34d", "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 12h.1"],
+            back,
+        ],
+    },
+    {
+        id: "settings", name: "Player settings", rows: 4,
+        items: [
+            [10, "Scoreboard", "Toggle the arena sidebar. Keep scoreboard-enabled on in config.yml if you want to use this switch.", "#67e8f9", "M3 3h18v18H3zM7 8h10M7 12h6M7 16h8"],
+            [12, "Potion Effects", "Add an effect, choose its level or remove an existing effect. OITC reapplies it after each respawn.", "#d8b4fe", "M9 3h6M10 4v5L4 18q-1 3 3 3h10q4 0 3-3l-6-9V4M8 14h8"],
+            [14, "Boss Bar", "Show or hide this arena’s bar. The phase text and colors live in bossbar.yml.", "#fdba74", "M2 8h20v8H2zM6 12h8"],
+            [16, "Arrow Trails", "Click the firework star to switch trails on or off for this map. Choose the shared particle in config.yml.", "#fde68a", "M12 2l2.8 7H22l-5.8 4.5L18.5 21 12 16.5 5.5 21l2.3-7.5L2 9h7.2z"],
+            [22, "Spectator Joining", "Allow a player who names an active arena to watch that round. Quick join always looks for a playable lobby.", "#6ee7b7", "M2 12q10-15 20 0-10 15-20 0zM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0"],
+            back,
+        ],
+    },
+];
+---
+
+<oitc-arena-guide aria-label="Interactive OITC arena editor preview">
+    <div class="sections" role="group" aria-label="Editor pages">
+        {pages.map((page, i) => (
+            <button type="button" data-open={page.id} aria-pressed={i === 0}>{page.name}</button>
+        ))}
+    </div>
+    <div class="inventory">
+        <div class="caption"><b>GAME SETUP</b> <span>›</span> courtyard</div>
+        {pages.map((page, index) => (
+            <div class="grid" data-page={page.id} hidden={index > 0}>
+                {Array.from({ length: page.rows * 9 }, (_, slot) => {
+                    const item = page.items.find(([position]) => position === slot);
+                    if (!item) return <span class="empty" aria-hidden="true" />;
+                    const [, label, text, color, path, next] = item;
+                    return (
+                        <button type="button" data-next={next} data-text={text} aria-label={label}
+                            title={label} style={{ color }} aria-pressed={slot === page.items[0][0]}>
+                            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={path} /></svg>
+                        </button>
+                    );
+                })}
+            </div>
+        ))}
+    </div>
+    <div class="hint" aria-live="polite" aria-atomic="true">
+        <strong>{pages[0].items[0][1]}</strong>
+        <p>{pages[0].items[0][2]}</p>
+    </div>
+</oitc-arena-guide>
+
+<script>
+    class OITCArenaGuide extends HTMLElement {
+        connectedCallback() {
+            const pages = Array.from(this.querySelectorAll<HTMLElement>("[data-page]"));
+            const tabs = Array.from(this.querySelectorAll<HTMLButtonElement>("[data-open]"));
+            const show = (button: HTMLButtonElement) => {
+                this.querySelectorAll("[data-text]").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+                this.querySelector(".hint strong")!.textContent = button.getAttribute("aria-label");
+                this.querySelector(".hint p")!.textContent = button.dataset.text ?? "";
+            };
+            const open = (id: string, transferFocus: boolean) => {
+                tabs.forEach(tab => tab.setAttribute("aria-pressed", String(tab.dataset.open === id)));
+                for (const page of pages) {
+                    page.hidden = page.dataset.page !== id;
+                    if (page.hidden) continue;
+                    const item = page.querySelector<HTMLButtonElement>("button")!;
+                    show(item);
+                    if (transferFocus) item.focus({ preventScroll: true });
+                }
+            };
+            this.onclick = event => {
+                const item = (event.target as Element).closest("button");
+                if (!item) return;
+                const destination = item.dataset.open || item.dataset.next;
+                if (destination) open(destination, !!item.dataset.next);
+                else show(item);
+            };
+        }
+    }
+    if (!customElements.get("oitc-arena-guide")) customElements.define("oitc-arena-guide", OITCArenaGuide);
+</script>
+
+<style>
+    oitc-arena-guide {
+        display: block;
+        margin-block: 1.35rem;
+        border-radius: .9rem;
+        overflow: hidden;
+        border: 1px solid var(--sl-color-gray-5);
+        color: var(--sl-color-white);
+    }
+    oitc-arena-guide :is(div,button,span,p,svg) { margin: 0; }
+    button { background: transparent; color: inherit; font: inherit; cursor: pointer; border: 0; }
+    .sections { display: flex; flex-wrap: wrap; padding: .4rem; gap: .25rem; }
+    .sections button { border-radius: .5rem; font-size: .85rem; padding: .38rem .64rem; font-weight: 600; flex-grow: 1; }
+    .sections button:hover { background: var(--sl-color-gray-6); }
+    .sections button[aria-pressed="true"] { background: #115e59; color: #ccfbf1; }
+    .inventory { background: #101c28; padding: clamp(.6rem,3vw,1.2rem); }
+    .caption, .grid { max-width: 29rem; margin-inline: auto !important; }
+    .caption { font: 600 .85rem/1.4 var(--sl-font-mono); color: #fcd34d; padding-block-end: .65rem; }
+    .caption b { color: #5eead4; letter-spacing: .04em; }
+    .caption span { margin-inline: .3rem; color: #94a3b8; }
+    .grid:not([hidden]) { display: grid; grid-template-columns: repeat(9, minmax(0,1fr)); gap: clamp(2px,.55vw,5px); }
+    .grid > * { aspect-ratio: 1; border-radius: .3rem; background: #1d2c3b; }
+    .grid button { position: relative; display: grid; place-items: center; padding: 0; background: #304457; box-shadow: inset 0 -3px #223345; }
+    .grid button:is(:hover,[aria-pressed="true"]) { background: #164e53; box-shadow: inset 0 0 0 2px #5eead4; }
+    button:focus-visible { outline: 2px solid #f59e0b; outline-offset: 2px; z-index: 1; }
+    svg { width: 62%; height: auto; }
+    .hint { padding: 1rem 1.25rem 1.1rem; min-height: 8.2rem; }
+    .hint p { color: var(--sl-color-gray-2); font-size: .93rem; line-height: 1.55; padding-top: .25rem; }
+    @media (max-width: 32rem) {
+        .sections button { flex-basis: 45%; padding-inline: .2rem; }
+    }
+</style>

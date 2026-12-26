@@ -1,0 +1,35 @@
+---
+title: "PlayerLeaveGameEvent"
+description: "Fires before cleanup when a player leaves by command, item, kick or disconnect."
+---
+
+`dev.despical.oitc.api.event.player.PlayerLeaveGameEvent`
+
+Fires before cleanup when a player leaves by command, item, kick or disconnect.
+
+The user is still a member of the game here. Use `LEAVE_COMMAND`, `LEAVE_ITEM`, `KICK` and `DISCONNECT` to distinguish departures. Handle normal game completion and administrative stops through the game events.
+
+## Event contract
+
+Informational. The event cannot be cancelled.
+
+| Method | Result |
+| --- | --- |
+| `getGame()` | Game the player is leaving. |
+| `getReason()` | The departure reason. |
+
+The inherited methods are documented on [PlayerEvent](/one-in-the-chamber/api/player-events/player-event/).
+
+## Example
+
+Add this method to a registered Bukkit listener. Import `org.bukkit.event.EventHandler` and the event class above.
+
+```java
+@EventHandler
+public void onLeave(PlayerLeaveGameEvent event) {
+    getLogger().info(event.getPlayer().getName() + " left "
+        + event.getGame().getArena().getId() + " via " + event.getReason());
+}
+```
+
+[Full Javadoc](https://javadoc.despical.dev/one-in-the-chamber/dev/despical/oitc/api/event/player/PlayerLeaveGameEvent.html) · [API setup](/one-in-the-chamber/api/oitc-api/)

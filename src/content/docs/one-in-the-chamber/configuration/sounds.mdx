@@ -1,0 +1,39 @@
+---
+title: "sounds.yml"
+description: "Control OITC kill and respawn cues with a sound name, volume, pitch and separate enabled switches."
+---
+
+Change `sounds.kill` for the killer's confirmation and `sounds.respawn` for a player returning to combat. Both are optional. Use a valid sound name from your server build.
+
+| Field | What it controls |
+| --- | --- |
+| `enabled` | Turns this cue on or off. |
+| `sound` | Sound identifier, such as `ENTITY_ARROW_HIT_PLAYER`. |
+| `volume` | Playback volume. Start with the default and test at normal client settings. |
+| `pitch` | Playback pitch. A value of 1 uses the regular pitch. |
+
+Run `/oitc reload` and check the server log for invalid names. Use [messages.yml](/one-in-the-chamber/configuration/messages/) for timed countdown sounds and [Arena Music](/one-in-the-chamber/features/music/) for optional per-phase tracks.
+
+## Default file
+
+<details>
+<summary>Show sounds.yml from OITC 3.0.0</summary>
+
+```yaml
+# One in the Chamber • volume and pitch are independent for each sound.
+sounds:
+  kill:
+    enabled: true
+    sound: ENTITY_ARROW_HIT_PLAYER
+    volume: 0.8
+    pitch: 1.25
+  respawn:
+    enabled: true
+    sound: ENTITY_ENDERMAN_TELEPORT
+    volume: 0.45
+    pitch: 1.4
+```
+
+</details>
+
+[View on GitHub](https://github.com/Despical/OITC/blob/main/src/main/resources/sounds.yml)

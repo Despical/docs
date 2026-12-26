@@ -1,0 +1,43 @@
+---
+title: "Upgrading from 2.x"
+description: "Back up OITC 2.x, migrate YAML or MySQL statistics and verify arenas before switching a live server to 3.0."
+---
+
+import { Aside } from "@astrojs/starlight/components";
+
+**3.0 is a major upgrade.** It requires Java 25 and Paper 1.21.11 through 26.4.x. Older Minecraft versions need the previous plugin build until the server has been upgraded.
+
+<Aside type="danger" title="Back up first">
+    Stop the server and save a separate copy of the old JAR, the entire `plugins/OITC/` folder, the worlds and any MySQL database. Test the conversion on a copy of your server with a separate database. Check that the backup can be restored.
+</Aside>
+
+## Run the conversion
+
+1. Keep the existing `plugins/OITC/` folder in place. Move the old JAR out of `plugins/`, then add the [3.0 JAR](https://github.com/Despical/OITC/releases/latest).
+2. Start the copy. The importer recognizes `Winning-Score`, `Database-Enabled` or an `instances` section in `arenas.yml`. It backs up the old root YAML files under `plugins/OITC/legacy-2.x/` before replacing settings. Keep this directory private because it can contain database credentials.
+3. Look for `Imported OITC 2.x` in the server log. If the plugin reports mixed data or a malformed file, stop. Fix the source in a clean copy of the old folder before retrying.
+4. Use `/oitc list` and inspect each map with `/oitc edit <id>`. Confirm the exit, two different spawns in the same world and a working join sign. Compare a known player's stats and finish one match. Restart once more to verify persistence.
+
+## What carries over
+
+| Data | How 3.0 uses it |
+| --- | --- |
+| Arena IDs and locations | Moves `instances.<id>` to `<id>`, including lobby, exit, spawns, signs, player limits, map name and registration flag. |
+| Score target | Copies `Winning-Score` into each arena so maps can be tuned separately. |
+| Gameplay | Copies compatible timers, protection duration, healing, regeneration, chat, scoreboard, command and leave settings. Review the generated `config.yml`. |
+| Flat-file stats | Keeps `stats.yml` and writes `data/stats.yml`. Imports kills, deaths, highest score, games played, wins and losses by UUID. A missing player name appears after the next player save. |
+| MySQL | Keeps the original table and uses a new one whose name ends with `_v3`. Missing UUIDs are imported on startup. An existing 3.0 row wins on subsequent starts. |
+
+New statistics such as arrow kills start at zero. After checking MySQL, set `legacy-stats-table: ""` in [mysql.yml](/one-in-the-chamber/configuration/mysql/) and restart to stop checking the old table.
+
+## What to review manually
+
+- New [messages](/one-in-the-chamber/configuration/messages/), [items](/one-in-the-chamber/configuration/items/) and [rewards](/one-in-the-chamber/configuration/rewards/) use new defaults. Reapply custom wording, translations, materials and reward commands using the 3.0 keys. Keep your original files for reference.
+- Check delegated staff permissions against the [arena](/one-in-the-chamber/commands/arena/) and [admin](/one-in-the-chamber/commands/admin/) command pages.
+- The 2.x BungeeCord mode, Oraxen kit hooks and automatic locale downloads have no direct 3.0 equivalent. Test any network routing, custom kits and translation setup separately.
+- Rebuild add-ons for `dev.despical.oitc`. The previous `me.despical.oitc` API is binary-incompatible. Start with the [developer guide](/one-in-the-chamber/api/oitc-api/).
+- Validate old signs and holograms. The new [placeholder reference](/one-in-the-chamber/placeholders/general/) includes supported aliases.
+
+## Roll back
+
+Stop the test server. Restore the backed-up plugin folder and the matching 2.x JAR as a pair, along with your original server version and world backup if you upgraded Minecraft. Point the old plugin to its original table. Games played after the switch are stored separately in 3.0.

@@ -1,0 +1,54 @@
+---
+title: "arenas.yml"
+description: "Inspect a saved OITC map, location format, arena settings, registration checks and record reset behavior."
+---
+
+import { Aside } from "@astrojs/starlight/components";
+
+The [arena editor](/one-in-the-chamber/arena-setup/) writes `plugins/OITC/arenas.yml`. Every top-level key is an arena ID. New installations start with an empty file.
+
+<Aside type="caution">
+    Stop the server and back up the file before editing by hand. A running server saves its in-memory arenas when you close the editor or shut down.
+</Aside>
+
+## One sample map
+
+The example uses a flat test world with a surface at Y -60. Replace **every** location with a safe position in your own world before registering a map.
+
+```yaml
+courtyard:
+  ready: true
+  map-name: Courtyard
+  map-author: Alex
+  map-difficulty: NORMAL
+  min-players: 2
+  max-players: 12
+  winning-score: 25
+  lobby: world, 0.500, -60.000, 0.500, 0.000, 0.000
+  end: world, 3.500, -60.000, 3.500, 0.000, 0.000
+  spawns:
+    - world, 0.500, -60.000, 8.500, -90.000, 0.000
+    - world, 12.500, -60.000, 8.500, 90.000, 0.000
+  signs: []
+  record-holder: None
+  record-score: 0
+  arena-scoreboard-enabled: true
+  arena-bossbar-enabled: true
+  arena-trails-enabled: true
+  arena-spectator-join-enabled: true
+  arena-potion-effects: []
+  music-game-continue: true
+  music-end-continue: true
+```
+
+## Registration checks
+
+Locations use `world, x, y, z, yaw, pitch`. The lobby and end location must be available. Use at least two spawns on separate blocks in the same world. Keep the minimum at 2 or more, the maximum at least as high as the minimum and the target positive.
+
+OITC skips entries with unavailable saved locations so the original coordinates survive a save. Load the missing world before OITC, then restart. For an incomplete map that appears in `/oitc list`, fix the missing settings in `/oitc edit courtyard` and register it.
+
+## Records
+
+`record-holder` and `record-score` belong to the map. The personal scores that feed its [leaderboard](/one-in-the-chamber/placeholders/leaderboard/) live in player storage. Use **Reset Arena Records** in the editor and confirm to clear both kinds of record for that map. Lifetime stats and records for other arenas remain in place.
+
+Set map-specific tracks from the [music menu](/one-in-the-chamber/features/music/) and link [join signs](/one-in-the-chamber/configuration/signs/) in game.

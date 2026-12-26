@@ -1,0 +1,35 @@
+---
+title: "GameStateChangeEvent"
+description: "Fires before OITC applies a transition between two game states."
+---
+
+`dev.despical.oitc.api.event.game.GameStateChangeEvent`
+
+Fires before OITC applies a transition between two game states.
+
+The states are `INACTIVE`, `WAITING`, `STARTING`, `IN_GAME`, `ENDING` and `RESTARTING`. Cancelling prevents the transition and its entry logic. Prefer a join policy for access restrictions. Cancelling a recurring transition can leave a game waiting for another attempt.
+
+## Event contract
+
+Cancellable. Read `isCancelled()` and use `setCancelled(true)` when you intend to prevent the action.
+
+| Method | Result |
+| --- | --- |
+| `getOldState()` | State that is still active. |
+| `getNewState()` | Proposed destination state. |
+
+The inherited methods are documented on [GameEvent](/one-in-the-chamber/api/game-events/game-event/).
+
+## Example
+
+Add this method to a registered Bukkit listener. Import `org.bukkit.event.EventHandler` and the event class above.
+
+```java
+@EventHandler(ignoreCancelled = true)
+public void onState(GameStateChangeEvent event) {
+    getLogger().info(event.getArena().getId() + " " + event.getOldState()
+        + " -> " + event.getNewState());
+}
+```
+
+[Full Javadoc](https://javadoc.despical.dev/one-in-the-chamber/dev/despical/oitc/api/event/game/GameStateChangeEvent.html) · [API setup](/one-in-the-chamber/api/oitc-api/)

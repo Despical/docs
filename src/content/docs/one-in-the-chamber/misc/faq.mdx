@@ -1,0 +1,40 @@
+---
+title: "Frequently Asked Questions"
+description: "Troubleshoot OITC version errors, unavailable maps, arrows, player recovery, leaderboards, upgrades and menu setup."
+---
+
+## Why does the plugin fail to enable?
+
+Check the server startup log for the first OITC error. Use Java 25 and a Paper-compatible build from 1.21.11 through 26.4.x. Keep one OITC JAR in `plugins/`. On an old installation, check [Upgrading from 2.x](/one-in-the-chamber/upgrade/) before changing any data.
+
+## Why is my arena unavailable?
+
+Run `/oitc list`. Open an incomplete map with `/oitc edit <id>`, set a lobby, an exit and **two spawns on separate blocks in one world**, then click the rocket. If a map is missing from the list, check the startup log for unloaded worlds. Load the required world before OITC, then restart. See [Arena Setup](/one-in-the-chamber/arena-setup/).
+
+## Why does quick join skip my active match?
+
+Quick join prioritizes lobbies that can still accept fighters. To watch a match in progress, name the arena explicitly and enable [spectator joining](/one-in-the-chamber/features/spectator-mode/) on that map.
+
+## Why can I shoot but never score?
+
+Test with two different players in the same active round. Check server PvP, world and region settings. A hit on a protected player has no effect. Wait until protection expires or the player attacks. Arrows aimed at spectators and other arenas cannot score.
+
+## Why are my trails invisible?
+
+Check both switches in [Arrow Trails](/one-in-the-chamber/features/arrow-trails/), client particle settings and the 64-block viewing distance. Use `END_ROD` to test. Inspect the server log for an invalid particle name.
+
+## How can I test the game by myself?
+
+Join a registered lobby and use `/oitc start` with the staff permission. You can inspect the kit and map alone. Use a second account to test hits, respawns, scoring and the ending. Use a separate test server for [debug commands](/one-in-the-chamber/commands/debug/).
+
+## Why are stats missing after an upgrade?
+
+Confirm that the UUID matches the previous player and check `database` in `config.yml`. A server changing authentication modes can assign a different UUID. For SQL, inspect the configured tables and import log. See [MySQL](/one-in-the-chamber/configuration/mysql/). An old flat-file record without a name appears on boards after the player has connected and their data has been saved.
+
+## Why is a player's inventory backup still on disk?
+
+A pending snapshot protects a player during a match or interrupted restore. Keep the file and follow the [recovery instructions](/one-in-the-chamber/configuration/other-files/#player-recovery). If the server cannot write to its plugin folder, fix that problem first.
+
+## How do I report a problem?
+
+Open a [GitHub issue](https://github.com/Despical/OITC/issues/new/choose) with the OITC version, Paper build, Java version, installed integrations, reproduction steps and relevant sanitized log lines. Remove private data, connection details and credentials before sharing.

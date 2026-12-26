@@ -1,0 +1,154 @@
+---
+title: "scoreboard.yml"
+description: "Edit OITC sidebars for each state using player count, timer, kills, deaths, target and leader variables."
+---
+
+The sidebar is enabled globally in [config.yml](/one-in-the-chamber/configuration/config/) and per map in **Configure Player Settings**. Disable it if your existing sidebar plugin provides the whole display.
+
+## Layouts
+
+Use `waiting`, `starting-half`, `starting`, `starting-full`, `in-game` and `ending` to customize each stage. A layout contains a MiniMessage `title` and a `lines` list. Use an empty string for spacing.
+
+## Line variables
+
+| Scope | Variables |
+| --- | --- |
+| Any state | `%player%`, `%date%`, `%timer%`, `%formatted_timer%`, `%players%`, `%min_players%`, `%max_players%`, `%map_name%`, `%map_author%`, `%map_difficulty%` |
+| Lobby and start | `%players_needed%`, `%s%` |
+| Round and ending | `%kills%`, `%deaths%`, `%streak%`, `%target%`, `%leader%`, `%leader_score%`, `%players_left%` |
+
+`%players%` includes viewers in the arena. `%players_left%` counts participants. The leader shows a dash until someone scores.
+
+```yaml
+in-game:
+  title: "<gold><bold>COURTYARD"
+  lines:
+    - "<white>%formatted_timer% <dark_gray>• <gray>%players_left% playing"
+    - "<green>%kills%<gray>/<gold>%target% <white>kills"
+    - "<gold>★ <white>%leader% <gray>· %leader_score%"
+```
+
+Use `/oitc reload` to rebuild the sidebar. For a display owned by another plugin, see [PlaceholderAPI](/one-in-the-chamber/placeholders/general/).
+
+## Default file
+
+<details>
+<summary>Show scoreboard.yml from OITC 3.0.0</summary>
+
+```yaml
+# =============================================================== #
+#          One in the Chamber - Scoreboard Configuration          #
+# =============================================================== #
+#                                                                 #
+# GLOBAL PLACEHOLDERS:                                            #
+#   %player%            : Name of the player                      #
+#   %date%              : Current date                            #
+#   %players%           : Current number of players in the arena  #
+#   %map_name%          : Display name of the arena map           #
+#   %map_author%        : Author of the arena map                 #
+#   %map_difficulty%    : Difficulty of the arena map             #
+#   %max_players%       : Maximum player capacity                 #
+#   %min_players%       : Minimum players required to start       #
+#   %timer%             : Time remaining in seconds (e.g., 30)    #
+#   %formatted_timer%   : Time remaining in MM:SS (e.g., 00:30)   #
+#                                                                 #
+# STATE-SPECIFIC:                                                 #
+#   %players_needed%    : Players remaining to reach the minimum  #
+#   %s%                 : Plural suffix (empty if 1, "s" if > 1)  #
+#   %players_left%      : Players still alive in the arena        #
+#   %kills%, %deaths%, %streak%, %target%, %leader%, %leader_score%
+#                                                                 #
+# =============================================================== #
+
+# Arena hasn't reached the minimum player count yet.
+waiting:
+  title: "<#FFC800><bold>ONE IN THE CHAMBER"
+  lines:
+    - "<#B0C4DE>%date%"
+    - ""
+    - "<#E6E6E6>Map: <#00FF95>%map_name%"
+    - "<#E6E6E6>Players: <#00FF95>%players%/%max_players%"
+    - ""
+    - "<#E6E6E6>Starting in <#00FF95>%formatted_timer% <#E6E6E6>if"
+    - "<#00FF95>%players_needed% <#E6E6E6>more player%s% join"
+    - ""
+    - "<#E6E6E6>Game: <#00FF95>One in the Chamber"
+    - ""
+    - "<#FFC800>docs.despical.dev"
+
+# Minimum player count reached. Countdown is active, but slots are still available.
+starting-half:
+  title: "<#FFC800><bold>ONE IN THE CHAMBER"
+  lines:
+    - "<#B0C4DE>%date%"
+    - ""
+    - "<#E6E6E6>Map: <#00FF95>%map_name%"
+    - "<#E6E6E6>Players: <#00FF95>%players%/%max_players%"
+    - ""
+    - "<#E6E6E6>Starting in <#00FF95>%formatted_timer% <#E6E6E6>to"
+    - "<#E6E6E6>allow time for"
+    - "<#E6E6E6>additional players"
+    - ""
+    - "<#E6E6E6>Game: <#00FF95>One in the Chamber"
+    - ""
+    - "<#FFC800>docs.despical.dev"
+
+# Waiting for additional players and the game is about to start.
+starting:
+  title: "<#FFC800><bold>ONE IN THE CHAMBER"
+  lines:
+    - "<#B0C4DE>%date%"
+    - ""
+    - "<#E6E6E6>Map: <#00FF95>%map_name%"
+    - "<#E6E6E6>Players: <#00FF95>%players%/%max_players%"
+    - ""
+    - "<#E6E6E6>Starting in <#00FF95>%formatted_timer% <#E6E6E6>to"
+    - "<#E6E6E6>allow time for"
+    - "<#E6E6E6>additional players"
+    - ""
+    - "<#E6E6E6>Game: <#00FF95>One in the Chamber"
+    - ""
+    - "<#FFC800>docs.despical.dev"
+
+# Arena is completely full and the game is about to start.
+starting-full:
+  title: "<#FFC800><bold>ONE IN THE CHAMBER"
+  lines:
+    - "<#B0C4DE>%date%"
+    - ""
+    - "<#E6E6E6>Map: <#00FF95>%map_name%"
+    - "<#E6E6E6>Players: <#00FF95>%players%/%max_players%"
+    - ""
+    - "<#E6E6E6>Starting in <#00FF95>%timer%s"
+    - ""
+    - "<#E6E6E6>Game: <#00FF95>One in the Chamber"
+    - ""
+    - "<#FFC800>docs.despical.dev"
+
+# During the active round.
+in-game:
+  title: "<#FFC800><bold>ONE IN THE CHAMBER"
+  lines:
+    - "<#B0C4DE>%map_name% <dark_gray>• <white>%formatted_timer%"
+    - ""
+    - "<#E6E6E6>Kills: <#00FF95>%kills%<gray>/<gold>%target%"
+    - "<#E6E6E6>Deaths: <#FF5252>%deaths%"
+    - "<#E6E6E6>Streak: <#FFC800>%streak%"
+    - ""
+    - "<gold>★ <white>%leader% <gray>• <#00FF95>%leader_score%"
+    - "<#E6E6E6>Playing: <#00FF95>%players_left%"
+
+ending:
+  title: "<#FFC800><bold>GAME OVER"
+  lines:
+    - "<#B0C4DE>%map_name%"
+    - ""
+    - "<#E6E6E6>Your kills: <#00FF95>%kills%"
+    - "<#E6E6E6>Your deaths: <#FF5252>%deaths%"
+    - ""
+    - "<#E6E6E6>Returning in <#00FF95>%timer%s"
+```
+
+</details>
+
+[View on GitHub](https://github.com/Despical/OITC/blob/main/src/main/resources/scoreboard.yml)

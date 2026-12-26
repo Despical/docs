@@ -1,0 +1,89 @@
+---
+title: "mysql.yml"
+description: "Connect OITC to MySQL, configure a dedicated table and check an import from the original 2.x schema."
+---
+
+import { Aside } from "@astrojs/starlight/components";
+
+The default [flat-file storage](/one-in-the-chamber/configuration/other-files/) needs no database. Use a dedicated MySQL database and an account restricted to the OITC schema if you prefer SQL storage.
+
+## Connect
+
+1. Stop the server. Back up `data/stats.yml` and the existing database.
+2. Create a database and an account that can read, insert and update rows and create or alter the plugin table.
+3. Configure `address`, `user` and `password` in `plugins/OITC/mysql.yml`. Use your host's connection parameters for a remote database. The example below targets a local instance.
+4. Set `database: mysql` in [config.yml](/one-in-the-chamber/configuration/config/), then restart. Check for connection errors before letting players join.
+5. Play one round with test accounts. Compare `/oitc stats` before and after a restart.
+
+```yaml
+address: "jdbc:mysql://127.0.0.1:3306/oitc"
+user: "oitc"
+password: "replace-with-a-local-secret"
+stats-table: "oitc_stats_v3"
+legacy-stats-table: ""
+test-on-startup: true
+```
+
+<Aside type="caution" title="Changing storage">
+    Switching the storage mode between flat files and MySQL starts using the selected store. It does not copy existing 3.0 data between them. Keep backups, credentials and the `legacy-2.x` directory private.
+</Aside>
+
+## Import an old table
+
+During a [2.x upgrade](/one-in-the-chamber/upgrade/), OITC keeps the old table as a read source and creates a separate target. For an original `oitc_stats` table the new default is `oitc_stats_v3`. Each start with a legacy table configured copies only UUIDs missing from the new table.
+
+Use different table names containing letters, digits and underscores. Compare the migrated totals before clearing `legacy-stats-table`. Clear that field and restart before archiving the source table. If initialization fails, resolve the reported connection, schema or permission error and restart. Players must finish loading their data before joining.
+
+## Default file
+
+<details>
+<summary>Show mysql.yml from OITC 3.0.0</summary>
+
+```yaml
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+#                                                           #
+#                    MySQL Configuration                    #
+#                                                           #
+#    Before modifying these settings, make sure MySQL is    #
+#    enabled in your config.yml file.                       #
+#                                                           #
+#   For more detailed information, visit:                   #
+#https://docs.despical.dev/one-in-the-chamber/configuration/mysql#
+#                                                           #
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+# The full JDBC URL for the database connection.
+# Format: jdbc:mysql://<host>:<port>/<database_name>?<parameters>
+#
+# You must replace '<database_name>' with the actual name of your database.
+# Example: jdbc:mysql://127.0.0.1:3306/my_server
+#
+# The extra parameters (?useSSL=false&autoReConnect=true&createDatabaseIfNotExist=true)
+# are recommended for connection stability and convenience.
+address: jdbc:mysql://localhost:3306/<database_name>?useSSL=false&autoReconnect=true&createDatabaseIfNotExist=true
+
+# The username for the MySQL database.
+user: root
+
+# The password for the specified MySQL user.
+# Please replace '<your_password>' with your database password.
+password: <your_password>
+
+# The name of the table used to store plugin-specific data.
+# It is not recommended to change this value after the initial setup
+# unless you are performing a data migration.
+stats-table: oitc_stats_v3
+
+# Optional source for a 2.x upgrade. Each startup imports only missing UUIDs.
+# Keep the original table until you have verified the migration.
+legacy-stats-table: ""
+
+# If true, the plugin will attempt to connect to the database during server startup.
+# This allows for immediate validation of the credentials and configuration.
+# If the connection fails, a detailed error will be logged.
+test-on-startup: true
+```
+
+</details>
+
+[View on GitHub](https://github.com/Despical/OITC/blob/main/src/main/resources/mysql.yml)

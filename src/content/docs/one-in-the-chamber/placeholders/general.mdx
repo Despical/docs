@@ -1,0 +1,58 @@
+---
+title: "General Placeholders"
+description: "Use OITC PlaceholderAPI variables for active games, player stats, kill streaks, arena timers and record holders."
+---
+
+Install PlaceholderAPI alongside OITC and restart. OITC registers its own expansion under `oitc`. No separate expansion download is required. With a map called `courtyard`, run these checks as an operator.
+
+```text
+/papi parse me %oitc_arenas_ready%
+/papi parse me %oitc_arena:courtyard:target%
+/papi parse me %oitc_kills%
+```
+
+## Server values
+
+| Placeholder | Result |
+| --- | --- |
+| `%oitc_arenas_total%` | Number of loaded arenas. |
+| `%oitc_arenas_ready%` | Loaded maps registered for play. |
+| `%oitc_active_games%` | Matches in the in-game state. |
+| `%oitc_active_players%` | Users across all active arena instances, including waiting players and spectators. |
+| `%oitc_online_players%` | Alias of `active_players`. |
+
+## Player values
+
+These placeholders use an online player as context. For a lobby board, test with a returning player who has finished a round.
+
+| Value | Placeholders |
+| --- | --- |
+| Identity | `%oitc_name%`, `%oitc_uuid%` |
+| Membership | `%oitc_is_playing%`, `%oitc_is_spectator%`, `%oitc_current_arena%`, `%oitc_current_arena_state%` |
+| Population | `%oitc_current_arena_players%`, `%oitc_current_arena_players_left%`, `%oitc_current_arena_max_players%` |
+| Round | `%oitc_current_kills%`, `%oitc_current_deaths%`, `%oitc_kill_streak%`, `%oitc_target%` |
+| Lifetime combat | `%oitc_kills%`, `%oitc_deaths%`, `%oitc_shots%`, `%oitc_arrow_kills%`, `%oitc_best_kill_streak%` |
+| Games | `%oitc_games_played%`, `%oitc_wins%`, `%oitc_loses%`, `%oitc_win_rate%`, `%oitc_win_streak%`, `%oitc_longest_win_streak%` |
+| Scores | `%oitc_highest_score%`, `%oitc_highest_score_raw%`, `%oitc_current_arena_best%`, `%oitc_current_arena_best_raw%` |
+| Map record | `%oitc_current_arena_record_holder%`, `%oitc_current_arena_record_score%`, `%oitc_current_arena_record_score_raw%` |
+| Spectating | `%oitc_spectator_speed%`, `%oitc_spectator_night_vision_level%`, `%oitc_spectator_show_others%` |
+
+`%oitc_win_rate%` is a percentage with two decimal places, such as `62.50`. Add the percent sign in the display. Use `%oitc_arena_best:courtyard%` or `%oitc_arena_best_raw:courtyard%` for a player's best on a specific map. An unavailable best displays `-` and its raw form returns `-1`.
+
+## Arena values
+
+Use `%oitc_arena:<id>:<key>%`. Replace `<id>` with the exact arena ID. For example, `%oitc_arena:courtyard:players%` counts everyone in the instance, while `%oitc_arena:courtyard:players_left%` excludes spectators.
+
+| Group | Supported keys |
+| --- | --- |
+| Map | `id`, `map_name`, `map`, `map_author`, `map_difficulty` |
+| State | `ready`, `state`, `state_pretty`, `timer`, `timer_pretty`, `target` |
+| Population | `players`, `players_left`, `min_players`, `max_players` |
+| Record | `record_holder`, `record_score`, `record_score_raw` |
+| Settings | `scoreboard_enabled`, `bossbar_enabled`, `potion_effects_count`, `has_potion_effects` |
+
+## Aliases
+
+The short arena form `%oitc_courtyard:players%` is accepted. `%oitc_stat:kills%` reads the persistent kill counter. `gamesplayed`, `highestscore` and `losses` are accepted alternatives for `games_played`, `highest_score` and `loses`. Round counters also accept `local_kills`, `local_deaths` and `local_kill_streak`.
+
+For ranked entries, see [Leaderboard Placeholders](/one-in-the-chamber/placeholders/leaderboard/). For OITC's own sidebar use the shorter variables in [scoreboard.yml](/one-in-the-chamber/configuration/scoreboard/).

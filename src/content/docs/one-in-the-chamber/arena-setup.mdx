@@ -1,0 +1,58 @@
+---
+title: "Arena Setup"
+description: "Explore the OITC inventory guide to place the lobby, add distinct spawns, set an exit, tune the target and register a working arena."
+---
+
+import { Aside, Steps } from "@astrojs/starlight/components";
+import ArenaGuide from "../../../components/OITCArenaGuide.astro";
+
+Use the setup menu while the arena is empty. You need `oitc.arena.create` and `oitc.arena.edit`. In this example **courtyard** is the arena ID. The display name can include spaces.
+
+## Open the editor
+
+```text
+/oitc create courtyard
+/oitc edit courtyard
+```
+
+Use a unique ID with 1 to 48 letters from A to Z, digits, hyphens or underscores. You can also click the setup link in the creation message.
+
+## Explore the menu
+
+Select a tab or an item below to see what it does in game. This preview follows the slot positions in OITC 3.0 and uses simplified icons. Each location click in game saves **where you are standing**.
+
+<ArenaGuide />
+
+## Set the locations
+
+<Steps>
+1. **Set a lobby.** Stand where players should wait. Open **Manage Arena Locations** and click **Set Lobby Location**. Hold Shift while clicking to center the position on the block.
+2. **Add the first spawn.** Walk onto the map and face the direction the player should look. Reopen `/oitc edit courtyard`, select **Manage Arena Locations** and left-click **Player Spawns**.
+3. **Add a second spawn.** Move to a different block in the same world. Repeat the previous step. Shift-left-click centers the spawn horizontally. Right-click removes the most recently added spawn. A live arena keeps at least two.
+4. **Set the exit.** Stand where a player should arrive after leaving a match. Reopen the locations menu and click **Set End Location**.
+</Steps>
+
+<Aside type="tip" title="Give players room to move">
+    Put cover between spawn points and add multiple routes through the map. Aim for one safe spawn per player. The game chooses the spawn with the greatest distance to its nearest opponent.
+</Aside>
+
+## Choose the rules
+
+Open **Player Amounts &amp; Target**. Left-click to add one and right-click to subtract one. Player limits stay between 2 and 99. The winning score can be set from 1 to 99. Start with **2 minimum**, **12 maximum** and **25 kills**.
+
+Under **Configure Player Settings**, toggle the scoreboard, boss bar, [arrow trails](/one-in-the-chamber/features/arrow-trails/) and spectator entry. You can also assign potion effects. **Set Map Name** opens a dialog for the map name, author and difficulty.
+
+## Register and verify
+
+1. Return to the main menu and click the **firework rocket** in the bottom-right corner. If a setting is missing, the message tells you what to fix. Reopen the editor, complete that step and try again.
+2. Run `/oitc list`. Ready maps appear in green. The registration button disappears after registration.
+3. Join with `/oitc join courtyard`. Ask a second player to use `/oitc join`. Check that both spawn on the map and a kill adds one point.
+4. Use `/oitc leave` to check the exit location and original inventory.
+
+## Optional finishing touches
+
+- Place a sign, look directly at it and click **Create Arena Sign** in the editor. See [Join signs](/one-in-the-chamber/configuration/signs/).
+- Set custom [arena music](/one-in-the-chamber/features/music/) for the lobby, match and ending.
+- After your first scored round, use **Reset Arena Records** to clear test records for this map. Read [what the reset changes](/one-in-the-chamber/configuration/arenas/) before confirming.
+
+If a registered arena fails to appear, check [arena storage and world loading](/one-in-the-chamber/configuration/arenas/) or the [FAQ](/one-in-the-chamber/misc/faq/).

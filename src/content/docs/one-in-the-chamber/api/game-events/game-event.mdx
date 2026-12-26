@@ -1,0 +1,31 @@
+---
+title: "GameEvent"
+description: "The base type for game lifecycle events exposes the game and its arena."
+---
+
+`dev.despical.oitc.api.event.game.GameEvent`
+
+The base type for game lifecycle events exposes the game and its arena.
+
+Use a helper receiving `GameEvent` when you need the same arena ID from several lifecycle callbacks.
+
+## Event contract
+
+This is an abstract base class. Register a concrete event in your listener.
+
+| Method | Result |
+| --- | --- |
+| `getGame()` | Current game instance. |
+| `getArena()` | The arena that owns this game. |
+
+## Example
+
+Call this helper from a concrete listener.
+
+```java
+private String mapId(GameEvent event) {
+    return event.getArena().getId();
+}
+```
+
+[Full Javadoc](https://javadoc.despical.dev/one-in-the-chamber/dev/despical/oitc/api/event/game/GameEvent.html) · [API setup](/one-in-the-chamber/api/oitc-api/)

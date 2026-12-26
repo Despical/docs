@@ -13,6 +13,7 @@ export default defineConfig({
     site: 'https://docs.despical.dev',
     base: '/',
     redirects: {
+        "/oitc": "/one-in-the-chamber/",
         "/portbridge": "/port-bridge/",
         "/portbridge/commands": "/port-bridge/commands/",
         "/portbridge/compatibility": "/port-bridge/compatibility/",
@@ -219,6 +220,21 @@ export default defineConfig({
                     icon: "external",
                     label: "particle-text:Modrinth",
                     href: "https://modrinth.com/plugin/particle-text",
+                },
+                {
+                    icon: "github",
+                    label: "one-in-the-chamber:GitHub",
+                    href: "https://github.com/Despical/OITC",
+                },
+                {
+                    icon: "seti:java",
+                    label: "one-in-the-chamber:Javadoc",
+                    href: "https://javadoc.despical.dev/one-in-the-chamber/",
+                },
+                {
+                    icon: "external",
+                    label: "one-in-the-chamber:SpigotMC",
+                    href: "https://www.spigotmc.org/resources/81185/",
                 },
                 {
                     icon: "github",
@@ -1685,6 +1701,248 @@ export default defineConfig({
                         ],
                     },
                     {
+                        label: "One in the Chamber",
+                        id: "one-in-the-chamber",
+                        link: "/one-in-the-chamber/",
+                        icon: "one-in-the-chamber",
+                        items: [
+                            {
+                                label: "Basics",
+                                items: [
+                                    {
+                                        label: "Getting Started",
+                                        link: "/one-in-the-chamber/getting-started",
+                                    },
+                                    {
+                                        label: "Gameplay Overview",
+                                        link: "/one-in-the-chamber/gameplay",
+                                    },
+                                    {
+                                        label: "Arena Setup",
+                                        link: "/one-in-the-chamber/arena-setup",
+                                    },
+                                    {
+                                        label: "Upgrading from 2.x",
+                                        link: "/one-in-the-chamber/upgrade",
+                                    },
+                                ],
+                            },
+                            {
+                                label: "Commands",
+                                items: [
+                                    {
+                                        label: "Player Commands",
+                                        link: "/one-in-the-chamber/commands/player",
+                                    },
+                                    {
+                                        label: "Arena Commands",
+                                        link: "/one-in-the-chamber/commands/arena",
+                                    },
+                                    {
+                                        label: "Admin Commands",
+                                        link: "/one-in-the-chamber/commands/admin",
+                                    },
+                                    {
+                                        label: "Debug Commands",
+                                        link: "/one-in-the-chamber/commands/debug",
+                                    },
+                                ],
+                            },
+                            {
+                                label: "Configuration",
+                                collapsed: true,
+                                items: [
+                                    {
+                                        label: "config.yml",
+                                        link: "/one-in-the-chamber/configuration/config",
+                                    },
+                                    {
+                                        label: "rewards.yml",
+                                        link: "/one-in-the-chamber/configuration/rewards",
+                                    },
+                                    {
+                                        label: "arenas.yml",
+                                        link: "/one-in-the-chamber/configuration/arenas",
+                                    },
+                                    {
+                                        label: "messages.yml",
+                                        link: "/one-in-the-chamber/configuration/messages",
+                                    },
+                                    {
+                                        label: "scoreboard.yml",
+                                        link: "/one-in-the-chamber/configuration/scoreboard",
+                                    },
+                                    {
+                                        label: "bossbar.yml",
+                                        link: "/one-in-the-chamber/configuration/bossbar",
+                                    },
+                                    {
+                                        label: "items.yml",
+                                        link: "/one-in-the-chamber/configuration/items",
+                                    },
+                                    {
+                                        label: "signs.yml",
+                                        link: "/one-in-the-chamber/configuration/signs",
+                                    },
+                                    {
+                                        label: "sounds.yml",
+                                        link: "/one-in-the-chamber/configuration/sounds",
+                                    },
+                                    {
+                                        label: "mysql.yml",
+                                        link: "/one-in-the-chamber/configuration/mysql",
+                                    },
+                                    {
+                                        label: "GUI Menus",
+                                        collapsed: true,
+                                        items: [
+                                            {
+                                                label: "stats-menu.yml",
+                                                link: "/one-in-the-chamber/configuration/menu/stats",
+                                            },
+                                            {
+                                                label: "setup-menu.yml",
+                                                link: "/one-in-the-chamber/configuration/menu/setup",
+                                            },
+                                            {
+                                                label: "spectator-settings-menu.yml",
+                                                link: "/one-in-the-chamber/configuration/menu/spectator-settings",
+                                            },
+                                            {
+                                                label: "spectator-teleporter-menu.yml",
+                                                link: "/one-in-the-chamber/configuration/menu/spectator-teleporter",
+                                            },
+                                        ],
+                                    },
+                                    {
+                                        label: "Other Files",
+                                        link: "/one-in-the-chamber/configuration/other-files",
+                                    },
+                                ],
+                            },
+                            {
+                                label: "Features",
+                                items: [
+                                    {
+                                        label: "Arrow Trails",
+                                        link: "/one-in-the-chamber/features/arrow-trails",
+                                    },
+                                    {
+                                        label: "Combat & Respawns",
+                                        link: "/one-in-the-chamber/features/combat",
+                                    },
+                                    {
+                                        label: "Spectator Mode",
+                                        link: "/one-in-the-chamber/features/spectator-mode",
+                                    },
+                                    {
+                                        label: "Arena Music",
+                                        link: "/one-in-the-chamber/features/music",
+                                    },
+                                ],
+                            },
+                            {
+                                label: "Placeholders",
+                                items: [
+                                    {
+                                        label: "General Placeholders",
+                                        link: "/one-in-the-chamber/placeholders/general",
+                                    },
+                                    {
+                                        label: "Leaderboard Placeholders",
+                                        link: "/one-in-the-chamber/placeholders/leaderboard",
+                                    },
+                                ],
+                            },
+                            {
+                                label: "Developer API",
+                                collapsed: true,
+                                items: [
+                                    {
+                                        label: "OITC API",
+                                        link: "/one-in-the-chamber/api/oitc-api",
+                                    },
+                                    {
+                                        label: "Game Events",
+                                        collapsed: true,
+                                        items: [
+                                            {
+                                                label: "GameEvent",
+                                                link: "/one-in-the-chamber/api/game-events/game-event",
+                                            },
+                                            {
+                                                label: "GameStartEvent",
+                                                link: "/one-in-the-chamber/api/game-events/game-start-event",
+                                            },
+                                            {
+                                                label: "GameEndEvent",
+                                                link: "/one-in-the-chamber/api/game-events/game-end-event",
+                                            },
+                                            {
+                                                label: "GameStopEvent",
+                                                link: "/one-in-the-chamber/api/game-events/game-stop-event",
+                                            },
+                                            {
+                                                label: "GameStateChangeEvent",
+                                                link: "/one-in-the-chamber/api/game-events/game-state-change-event",
+                                            },
+                                        ],
+                                    },
+                                    {
+                                        label: "Player Events",
+                                        collapsed: true,
+                                        items: [
+                                            {
+                                                label: "PlayerEvent",
+                                                link: "/one-in-the-chamber/api/player-events/player-event",
+                                            },
+                                            {
+                                                label: "PlayerJoinAttemptEvent",
+                                                link: "/one-in-the-chamber/api/player-events/player-join-attempt-event",
+                                            },
+                                            {
+                                                label: "PlayerLeaveGameEvent",
+                                                link: "/one-in-the-chamber/api/player-events/player-leave-game-event",
+                                            },
+                                            {
+                                                label: "PlayerKillEvent",
+                                                link: "/one-in-the-chamber/api/player-events/player-kill-event",
+                                            },
+                                            {
+                                                label: "PlayerStatisticChangeEvent",
+                                                link: "/one-in-the-chamber/api/player-events/player-statistic-change-event",
+                                            },
+                                        ],
+                                    },
+                                ],
+                            },
+                            {
+                                label: "Miscellaneous",
+                                items: [
+                                    {
+                                        label: "FAQ",
+                                        link: "/one-in-the-chamber/misc/faq",
+                                    },
+                                    {
+                                        label: "Javadocs",
+                                        link: "https://javadoc.despical.dev/one-in-the-chamber/",
+                                        attrs: {target: "_blank", rel: "noopener noreferrer"},
+                                    },
+                                    {
+                                        label: "Source Code",
+                                        link: "https://github.com/Despical/OITC",
+                                        attrs: {target: "_blank"},
+                                    },
+                                    {
+                                        label: "Create an Issue",
+                                        link: "https://github.com/Despical/OITC/issues/new/choose",
+                                        attrs: {target: "_blank"},
+                                    },
+                                ],
+                            },
+                        ],
+                    },
+                    {
                         label: "TNT Run",
                         id: "tnt-run",
                         link: "/tnt-run/",
@@ -2457,6 +2715,7 @@ export default defineConfig({
                 ], {
                     exclude: ["/source-access"],
                     topics: {
+                        "one-in-the-chamber": ["/one-in-the-chamber/configuration/menus"],
                         "tnt-run": ["/tnt-run/configuration/menus"],
                         "kotl": ["/kotl/configuration/menus"],
                         "whack-me": ["/whack-me/configuration/menus"],

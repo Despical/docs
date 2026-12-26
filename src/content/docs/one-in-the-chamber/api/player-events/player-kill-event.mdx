@@ -1,0 +1,39 @@
+---
+title: "PlayerKillEvent"
+description: "Fires immediately after a kill is credited and before the winning score check."
+---
+
+`dev.despical.oitc.api.event.player.PlayerKillEvent`
+
+Fires immediately after a kill is credited and before the winning score check.
+
+The inherited `getPlayer()` returns the killer. A death without a credited opponent, such as a fall into the void, skips this event. To award a match win, listen for [GameEndEvent](/one-in-the-chamber/api/game-events/game-end-event/).
+
+## Event contract
+
+Informational. The event cannot be cancelled.
+
+| Method | Result |
+| --- | --- |
+| `getVictim()` | Bukkit player who was defeated. |
+| `getGame()` | Current game. |
+| `isArrow()` | True for an arrow kill, false for a melee finish. |
+| `getScore()` | Killer’s new round score including this kill. |
+
+The inherited methods are documented on [PlayerEvent](/one-in-the-chamber/api/player-events/player-event/).
+
+## Example
+
+Add this method to a registered Bukkit listener. Import `org.bukkit.event.EventHandler` and the event class above.
+
+```java
+@EventHandler
+public void onArrow(PlayerKillEvent event) {
+    if (!event.isArrow()) return;
+
+    getLogger().info(event.getPlayer().getName() + " hit "
+        + event.getVictim().getName() + " at score " + event.getScore());
+}
+```
+
+[Full Javadoc](https://javadoc.despical.dev/one-in-the-chamber/dev/despical/oitc/api/event/player/PlayerKillEvent.html) · [API setup](/one-in-the-chamber/api/oitc-api/)

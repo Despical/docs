@@ -1,0 +1,38 @@
+---
+title: "Leaderboard Placeholders"
+description: "Build OITC leaderboards using ranked player names, UUIDs, values and per-arena scores with PlaceholderAPI."
+---
+
+Use `%oitc_leaderboard:<stat>:<position>:<field>%` with PlaceholderAPI. Ranks start at **1**. The default [leaderboard size](/one-in-the-chamber/configuration/config/) is 10.
+
+## Example lobby display
+
+```text
+Most kills
+1. %oitc_leaderboard:kills:1:name% · %oitc_leaderboard:kills:1:value%
+2. %oitc_leaderboard:kills:2:name% · %oitc_leaderboard:kills:2:value%
+3. %oitc_leaderboard:kills:3:name% · %oitc_leaderboard:kills:3:value%
+```
+
+For the highest single-round score on a specific map, use the prefix `arena_score_` followed by the arena ID.
+
+```text
+/papi parse me %oitc_leaderboard:arena_score_courtyard:1:name%
+/papi parse me %oitc_leaderboard:arena_score_courtyard:1:value%
+```
+
+## Keys and fields
+
+| Category | Valid keys |
+| --- | --- |
+| Combat | `kills`, `deaths`, `shots`, `arrow_kills`, `best_kill_streak` |
+| Results | `wins`, `loses`, `games_played`, `win_streak`, `longest_win_streak`, `highest_score` |
+| Arena | `arena_score_<id>` for a registered map |
+
+Choose `name`, `uuid`, `value` or `formatted_value`. Only positive scores qualify. Higher values appear first, including for deaths. Players with equal values are ordered by name and then UUID.
+
+## Empty entries
+
+A known board without a player at the requested rank returns `No Player` for the name and 0 for the value. Unknown boards or invalid keys can return an empty string. Check the exact stat key, finish a scored match and try the placeholder again. Rankings refresh after rounds and during periodic saves.
+
+To inspect the same arena records in game, open `/oitc stats` and select **View Arena Records**.

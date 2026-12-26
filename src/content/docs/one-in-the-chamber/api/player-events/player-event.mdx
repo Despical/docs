@@ -1,0 +1,31 @@
+---
+title: "PlayerEvent"
+description: "The OITC player event base class provides both a Bukkit player and the corresponding OITC user."
+---
+
+`dev.despical.oitc.api.event.player.PlayerEvent`
+
+The OITC player event base class provides both a Bukkit player and the corresponding OITC user.
+
+Import the OITC class explicitly to distinguish it from the Bukkit class with the same name. Use the UUID for durable records.
+
+## Event contract
+
+This is an abstract base class. Register a concrete event in your listener.
+
+| Method | Result |
+| --- | --- |
+| `getPlayer()` | Bukkit player associated with the event. |
+| `getUser()` | OITC user for the same player. |
+
+## Example
+
+Call this helper from a concrete listener.
+
+```java
+private java.util.UUID playerId(PlayerEvent event) {
+    return event.getUser().getUUID();
+}
+```
+
+[Full Javadoc](https://javadoc.despical.dev/one-in-the-chamber/dev/despical/oitc/api/event/player/PlayerEvent.html) · [API setup](/one-in-the-chamber/api/oitc-api/)

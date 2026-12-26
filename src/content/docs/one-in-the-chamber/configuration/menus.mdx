@@ -1,0 +1,17 @@
+---
+title: "GUI Menus"
+description: "Find the OITC editor, statistics, spectator settings and teleporter configuration files."
+---
+
+import { CardGrid, LinkCard } from "@astrojs/starlight/components";
+
+All four menus live under `plugins/OITC/menu/`. Keep the internal item keys when translating their names and lore. Where a file defines slots, count from 0 at the top left, moving left to right in rows of nine.
+
+<CardGrid>
+    <LinkCard title="Setup Menu" href="/one-in-the-chamber/configuration/menu/setup/" description="Configure the editor labels, dialogs and registration feedback." />
+    <LinkCard title="Stats Menu" href="/one-in-the-chamber/configuration/menu/stats/" description="Choose which player totals, records and rankings to show." />
+    <LinkCard title="Spectator Settings" href="/one-in-the-chamber/configuration/menu/spectator-settings/" description="Customize night vision, spectator visibility and speed controls." />
+    <LinkCard title="Spectator Teleporter" href="/one-in-the-chamber/configuration/menu/spectator-teleporter/" description="Configure player entries and page navigation." />
+</CardGrid>
+
+Reload after changes, then close and reopen the relevant inventory. To change the weapons and replay item, use [items.yml](/one-in-the-chamber/configuration/items/).

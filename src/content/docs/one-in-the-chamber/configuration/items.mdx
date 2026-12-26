@@ -1,0 +1,78 @@
+---
+title: "items.yml"
+description: "Choose OITC weapon materials, item slots, lore, replay actions and lobby departure messages."
+---
+
+The default file in `plugins/OITC/` defines the two weapons and the items for leaving or playing again. Slots start at **0** at the left of the hotbar. Keep each key stable and choose a material that supports the action.
+
+| Key | Default | Slot | When it appears |
+| --- | --- | --- | --- |
+| `sword` | `WOODEN_SWORD` | 0 | Round start and each respawn. |
+| `bow` | `BOW` | 1 | Round start and each respawn. |
+| Ammunition | `ARROW` | 7 | The game places one arrow here at the start of a life. Reserve this slot during play. |
+| `play-again` | `PAPER` | 7 | After the result, when the kit has been cleared. |
+| `leave-item` | `RED_BED` | 8 | Lobby, spectator mode and the end of the match. |
+
+## Change the sword
+
+For a faster melee recovery after a miss, try `STONE_SWORD` in a test match. Keep the section under `items` and leave the other definitions in place.
+
+```yaml
+items:
+  sword:
+    name: "<gold><bold>Second Chance"
+    material: STONE_SWORD
+    slot: 0
+    lore:
+      - "<gray>Get a kill to earn another arrow."
+```
+
+Use `/oitc reload`, then join a fresh round. The next kit uses your changes. Spectator tools and setup controls live in [menu files](/one-in-the-chamber/configuration/menus/).
+
+## Default file
+
+<details>
+<summary>Show items.yml from OITC 3.0.0</summary>
+
+```yaml
+items:
+  # Reserve slot 7 for ammunition during a round.
+  sword:
+    name: "<#FFCA28><bold>Last Resort"
+    material: WOODEN_SWORD
+    slot: 0
+    lore:
+      - "<#B0BEC5>A sword kill earns another arrow."
+
+  bow:
+    name: "<#00E676><bold>One Shot"
+    material: BOW
+    slot: 1
+    lore:
+      - "<#B0BEC5>One hit takes down an opponent."
+
+  play-again:
+    name: "<#00E5FF><bold>Play Again"
+    material: PAPER
+    slot: 7
+    lore:
+      - "<#B0BEC5>Right-click for another round."
+      - "<#B0BEC5>If all other arenas are busy,"
+      - "<#B0BEC5>queue for a rematch here."
+
+  leave-item:
+    name: "<#FF5252><bold>Return to Lobby"
+    material: RED_BED
+    slot: 8
+    lore:
+      - "<#B0BEC5>Right-click to leave the game"
+      - "<#B0BEC5>and return to the hub."
+    returning-lobby:
+      - "<#00E676><bold>Teleporting you to the lobby in 3 seconds..."
+      - "<#00E676><bold>Right-click again to cancel the teleport!"
+    teleport-cancelled: "<#FF5252><bold>Teleport cancelled!"
+```
+
+</details>
+
+[View on GitHub](https://github.com/Despical/OITC/blob/main/src/main/resources/items.yml)

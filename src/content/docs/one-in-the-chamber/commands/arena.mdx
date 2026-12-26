@@ -1,0 +1,23 @@
+---
+title: "Arena Commands"
+description: "Create, inspect, edit or delete an OITC arena and grant access to individual setup actions."
+---
+
+Arena commands run in game. Grant `oitc.arena.*` for all four commands, or delegate each action separately.
+
+| Command | Permission | Effect |
+| --- | --- | --- |
+| `/oitc create courtyard` | `oitc.arena.create` | Creates an unregistered arena and sends a clickable setup shortcut. |
+| `/oitc edit courtyard` | `oitc.arena.edit` | Opens the editor when you are outside a game and the target arena is empty. |
+| `/oitc list` | `oitc.arena.list` | Lists loaded arenas. Select a ready map to join or an incomplete one to edit. |
+| `/oitc delete courtyard` | `oitc.arena.delete` | Displays the confirmation message. |
+
+## Create a map
+
+Use a short ID containing letters A to Z, digits, hyphens or underscores. IDs are case-sensitive. A display name can be set separately. Follow [Arena Setup](/one-in-the-chamber/arena-setup/) for the exact menu steps.
+
+## Remove a map
+
+Back up `arenas.yml` first. Use `/oitc delete courtyard --cancel` to keep the arena, or `/oitc delete courtyard --confirm` to stop its game and remove the registration and sign links. Deleting an arena leaves the Minecraft world in place.
+
+For a leaderboard reset, use **Reset Arena Records** in the editor instead. It clears personal bests for that arena and the map record while preserving lifetime kills and wins.

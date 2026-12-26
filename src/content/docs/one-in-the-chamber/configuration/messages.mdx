@@ -1,0 +1,392 @@
+---
+title: "messages.yml"
+description: "Customize OITC chat, kill messages, countdown announcements, titles and end-of-match results with Adventure MiniMessage."
+---
+
+The file supports Adventure MiniMessage tags, gradients, hover text and clickable commands. Keep the YAML keys and variable names unchanged when translating the values. Save as UTF-8 and use `/oitc reload`.
+
+## Example kill message
+
+```yaml
+arrow-kill: "<gold>➶ <white>%player% <gray>hit <white>%victim% <aqua>%score%/%target%"
+melee-kill: "<green>⚔ <white>%player% <gray>caught <white>%victim% <aqua>%score%/%target%"
+```
+
+Kill messages have `%player%`, `%victim%`, `%score%`, `%target%` and `%streak%`. Match chat uses `%sender%` and `%message%`. Player chat is inserted as a text component. The plugin supplies values per message, so keep variables within the section that provides them.
+
+## Countdown announcements
+
+Under `ticker`, choose a state and a second on the timer. Each list entry is a chat line or an action beginning with `title:`, `subtitle:` or `sound:`. This example plays when ten seconds remain in the round.
+
+```yaml
+ticker:
+  in-game:
+    10:
+      - "title:<gold>10"
+      - "subtitle:<white>Make the last shot count"
+      - "sound:BLOCK_NOTE_BLOCK_HAT,1,1"
+```
+
+## Results and links
+
+Change `game-over` for the winner and loser titles. The message `scoreless-round` handles draws. The `summary-message` section displays three names. Hover text uses the participant's kills and deaths. Start a centered list line with `%no_center%` to skip centering.
+
+For a private preview, use the [debug component command](/one-in-the-chamber/commands/debug/). Menu labels are under [menu/](/one-in-the-chamber/configuration/menus/).
+
+## Default file
+
+<details>
+<summary>Show messages.yml from OITC 3.0.0</summary>
+
+```yaml
+# ==================================================================
+#            One in the Chamber - Message Configuration            #
+# ==================================================================
+#                                                                  #
+# Messages support Adventure MiniMessage tags such as:             #
+#   <green>, <#FFCA28>, <bold>, <italic>, gradients, hover events, #
+#   click events, and other MiniMessage components.                #
+#                                                                  #
+# COMMON PLACEHOLDERS:                                             #
+#   %player%           : Name of the player                        #
+#   %arena%            : Arena display/name value                  #
+#   %id%               : Arena id                                  #
+#   %label%            : Command label used by the sender          #
+#   %timer%            : Time remaining in seconds                 #
+#   %players%          : Current number of players                 #
+#   %max_players%      : Maximum player capacity                   #
+#   %players_left%     : Active players in the arena               #
+#   %map_name%         : Display name of the arena map             #
+#   %map_author%       : Author of the arena map                   #
+#   %map_difficulty%   : Difficulty of the arena map               #
+#                                                                  #
+# Some messages use additional placeholders documented nearby.     #
+#                                                                  #
+# ================================================================ #
+
+# Game Messages
+arrow-kill: "<#00E676>➶ <white>%player% <gray>shot <white>%victim% <dark_gray>• <gold>%score%/%target%"
+melee-kill: "<#FFCA28>⚔ <white>%player% <gray>slashed <white>%victim% <dark_gray>• <gold>%score%/%target%"
+kill-confirmation: "<#00E676><bold>+1 Arrow</bold> <dark_gray>• <white>%score%<gray>/<gold>%target% <dark_gray>• <yellow>%streak% streak"
+kill-streak: "<gold>★ <white>%player% <yellow>is on a <gold>%streak% kill streak!"
+spawn-protection: "<aqua>Protected for %seconds%s <gray>• Attack to end protection"
+environment-death: "<gray>%player% fell into the void."
+scoreless-round: "<yellow>Time's up! No kills this round. It's a draw."
+welcome:
+  - "<#FFCA28><bold>One in the Chamber</bold> <#90A4AE>v%version% <dark_gray>• <#B0BEC5>Despical"
+  - "<click:run_command:'/oitc join'><#00E676><bold>[ PLAY ]</bold></click>  <click:run_command:'/oitc stats'><#29B6F6>[ Stats ]</click>  <click:run_command:'/oitc help'><#B0BEC5>[ Help ]</click>"
+first-arena: "<#B0BEC5>Ready to build? <click:suggest_command:'/oitc create courtyard'><#FFCA28><underlined>Create your first arena</underlined></click> <dark_gray>• <click:open_url:'https://docs.despical.dev/one-in-the-chamber/arena-setup/'><#29B6F6>Setup guide</click>"
+
+inventory-save-failed: "<#FF5252>Could not save your inventory. Please contact an administrator before joining."
+inventory-restore-failed: "<#FF5252>Your inventory backup needs an administrator's attention. Please reconnect after the issue is fixed."
+invalid-arena-id: "<#FF5252>Use 1–48 letters, numbers, underscores or hyphens for the arena ID."
+no-open-lobby: "<#FF5252>All lobbies are busy. Try again soon or use <aqua>/oitc join <arena> <#FF5252>to spectate."
+arena-in-use: "<#FF5252>Leave the game and wait for the arena to empty before editing."
+
+# Centered message. Prefix a line with "%no_center%" to bypass centering.
+game-explanation:
+  - "%no_center%<#00E676><bold>▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬"
+  - "<white><bold>ONE IN THE CHAMBER"
+  - ""
+  - "<yellow><bold>One arrow. One hit. Every kill reloads."
+  - "<yellow><bold>Missed? Use your sword. First to %target% wins!"
+  - ""
+  - "%no_center%<#00E676><bold>▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬"
+
+waiting-for-players:
+  - " "
+  - "<green>%players_needed% more player%s% %to_be_form% required for the game to start."
+  - " "
+
+player-joined: '<gray>%player% <yellow>has joined (<aqua>%players%<yellow>/<aqua>%max_players%<yellow>)!'
+
+player-left: '<gray>%player% <yellow>has quit!'
+
+game-starting-in: "<yellow>The game starts in <aqua>%timer% <yellow>seconds!"
+
+no-enough-players: "<#FF5252>We don't have enough players! Start delayed."
+
+game-started: "<#00E676><bold>First to %target% kills wins!"
+
+# Timed game messages by state and remaining second.
+# Lines are MiniMessage chat messages unless they start with:
+#   title:<message>
+#   subtitle:<message>
+#   sound:SOUND,volume,pitch
+ticker:
+  waiting: []
+  starting:
+    30:
+      - "<yellow>The game starts in <green>30 <yellow>seconds!"
+      - "sound:BLOCK_NOTE_BLOCK_HAT,20,1"
+    20:
+      - "<yellow>The game starts in 20 seconds!"
+      - "sound:BLOCK_NOTE_BLOCK_HAT,20,1"
+    10:
+      - "title:<green>10"
+      - "<yellow>The game starts in <gold>10 <yellow>seconds!"
+      - "sound:BLOCK_NOTE_BLOCK_HAT,20,1"
+    5:
+      - "title:<yellow>5"
+      - "<yellow>The game starts in <#FF5252>5 <yellow>seconds!"
+      - "sound:BLOCK_NOTE_BLOCK_HAT,20,1"
+    4:
+      - "title:<yellow>4"
+      - "<yellow>The game starts in <#FF5252>4 <yellow>seconds!"
+      - "sound:BLOCK_NOTE_BLOCK_HAT,20,1"
+    3:
+      - "title:<#FF5252>3"
+      - "<yellow>The game starts in <#FF5252>3 <yellow>seconds!"
+      - "sound:BLOCK_NOTE_BLOCK_HAT,20,1"
+    2:
+      - "title:<#FF5252>2"
+      - "<yellow>The game starts in <#FF5252>2 <yellow>seconds!"
+      - "sound:BLOCK_NOTE_BLOCK_HAT,20,1"
+    1:
+      - "title:<#FF5252>1"
+      - "<yellow>The game starts in <#FF5252>1 <yellow>second!"
+      - "sound:BLOCK_NOTE_BLOCK_HAT,20,1"
+  in-game:
+    60:
+      - "<yellow>One minute left!"
+    10:
+      - "<gold>Ten seconds left!"
+    1:
+      - "sound:minecraft:entity.ender_dragon.growl,1.0,1.0"
+  ending: []
+
+# Title/subtitle messages shown when the game ends.
+game-over:
+  you-won:
+    message: ""
+    title: "<gold>Game Over!"
+    subtitle: "<green>You won!"
+  you-lost:
+    message: ""
+    title: "<gold>Game Over!"
+    subtitle: "<gold>%player% <#FF5252>won!"
+
+# Placement summary sent after the game ends.
+# Additional placeholders: %player_1%, %player_2%, %player_3%,
+# %kills% and %deaths%.
+# Lines under "content" are centered unless they start with "%no_center%".
+summary-message:
+  content:
+    - "%no_center%<#00E676><bold>▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬"
+    - "<white><bold>One in the Chamber"
+    - ""
+    - "<#FFCA28><bold>1st Place: <white><bold>%player_1%"
+    - "<#B0BEC5><bold>2nd Place: <white><bold>%player_2%"
+    - "<#CD7F32><bold>3rd Place: <white><bold>%player_3%"
+    - ""
+    - "%no_center%<#00E676><bold>▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬"
+  hover:
+    - "<gray>Kills <#00E676>%kills%"
+    - "<gray>Deaths <#FF5252>%deaths%"
+  no-opponent: "<#757575>---"
+
+you-are-spectator-now: "<gray>You are now watching the game."
+
+disconnected-from-the-game: "<gray>%player% <#FF5252>disconnected from the game."
+
+already-playing: "<#FF1744>✖ <#BDBDBD>You are <#FF5252>already playing <#BDBDBD>One in the Chamber!"
+
+not-playing: "<#FF1744>✖ <#BDBDBD>You are not playing <#D50000><bold>One in the Chamber</bold> <#BDBDBD>right now."
+
+cannot-join-now: "<#FF1744>✖ <#BDBDBD>You <#FF5252>cannot join <#BDBDBD>the game right now."
+
+arena-full: "<#FF1744>✖ <#BDBDBD>This arena is currently <#FF5252>full<#BDBDBD>."
+
+spectator-joining-disabled: "<#FF1744>✖ <#BDBDBD>Spectator joining is <#FF5252>disabled <#BDBDBD>for this arena."
+
+chat-format: "<gray>%sender%<dark_gray>: <white>%message%"
+
+death-chat-format: "<#FF5252><bold>[DEAD CHAT]</bold> <#B0BEC5>%sender%<dark_gray>: <white>%message%"
+
+chat-disabled-in-game: "<#FF5252>✖ <#BDBDBD>You cannot send chat messages while in a game!"
+
+command-disabled-in-game: "<#FF5252>✖ Command blocked! <#BDBDBD>You cannot use that command while playing."
+
+play-again:
+  queued: "<#00E676>✔ <#BDBDBD>Queued for a rematch here. Right-click <#00E5FF>Play Again <#BDBDBD>to cancel."
+  cancelled: "<#FFCA28>✖ <#BDBDBD>You left the rematch queue."
+  transferring: "<#00E676>✔ <#BDBDBD>Sending you to <#FFCA28>%arena%<#BDBDBD>..."
+
+stats-menu:
+  no-arenas: "<#FF5252>✖ <gray>There are no game arenas available to show statistics for."
+
+none: "<#FF5252>None"
+
+server-reload-detected:
+  - " "
+  - "<#FF5252><bold>Game cancelled due to reload. No win or loss was awarded."
+  - " "
+
+server-shutdown-detected:
+  - " "
+  - "<#FF5252><bold>Game cancelled due to shutdown. No win or loss was awarded."
+  - " "
+
+game-stopped-by-command:
+  - " "
+  - "<#FF5252><bold>Game cancelled by an administrator. No win or loss was awarded."
+  - " "
+
+game-stopped-due-to-arena-deletion:
+  - ""
+  - "<#FF5252><bold>The arena you were playing in was deleted by an admin. No win or loss was awarded."
+  - ""
+
+# Arena Messages
+setup:
+  added-spawn: "<#00E676>✔ <#BDBDBD>Spawn saved. Total <aqua>%count%<#BDBDBD>. Add a point on another block to spread players out."
+  removed-spawn: "<#00E676>✔ <#BDBDBD>Removed the last spawn. <aqua>%count% <#BDBDBD>remaining."
+  cannot-remove-spawn: "<#FF5252>No removable spawn. A registered arena needs at least two."
+  invalid-spawn: "<#FF5252>Choose a different block in the same world as the other spawns."
+  no-permission: "<#FF5252><bold>✕ Error</bold> <gray>You don't have permission to modify arena setups."
+  arena-record-reset: "<#00E676>✔ <#BDBDBD>Arena records for <#29B6F6><bold>%arena_id%</bold> <#BDBDBD>have been reset."
+  arena-record-reset-failed: "<#FF5252>✖ <#BDBDBD>Failed to reset records for <#29B6F6><bold>%arena_id%</bold><#BDBDBD>. Check console for details."
+
+created-arena:
+  - "<#37474F><st>                                                                                 </st>"
+  - ""
+  - "<gradient:#00E676:#1DE9B6><bold>CREATION SUCCESSFUL</bold></gradient>"
+  - ""
+  - "<#CFD8DC>The arena '<#00B0FF>%id%<#CFD8DC>' has been created."
+  - "<#CFD8DC>You can now configure the settings."
+  - ""
+  - "<click:run_command:/oitc edit %id%><hover:show_text:'<#69F0AE>Click to configure this arena.'><#FFD740><bold><underlined>CLICK HERE TO SET UP</underlined></bold></hover></click>"
+  - ""
+  - "<#37474F><st>                                                                                 </st>"
+
+arena-already-exists:
+  - "<#37474F><st>                                                                                 </st>"
+  - "<gradient:#FF1744:#D50000><bold>OPERATION FAILED</bold></gradient>"
+  - ""
+  - "<#CFD8DC>An arena with the ID '<#FF5252>%id%<#CFD8DC>' already exists."
+  - "<#CFD8DC>Please choose a different name."
+  - ""
+  - "<#37474F><st>                                                                                 </st>"
+
+delete-confirmation:
+  - "<#37474F><st>                                                                                 </st>"
+  - ""
+  - "<gradient:#FFCA28:#FF6F00><bold>FORCE DELETE</bold></gradient>"
+  - ""
+  - "<#CFD8DC>Are you sure you want to delete '<#FFAB40>%id%<#CFD8DC>'?"
+  - ""
+  - "<#B0BEC5><italic>Any active players will be kicked immediately.</italic>"
+  - "<#B0BEC5><italic>All data will be lost forever.</italic>"
+  - ""
+  - "   <click:run_command:/oitc delete %id% --confirm><hover:show_text:'<#FF5252>Click to confirm.'><#FF5252><bold>[ ✔ CONFIRM ]</bold></hover></click>    <click:run_command:/oitc delete %id% --cancel><hover:show_text:'<#B9F6CA>Click to cancel.'><#B0BEC5><bold>[ ✖ CANCEL ]</bold></hover></click>"
+  - ""
+  - "<#37474F><st>                                                                                 </st>"
+
+delete-cancelled:
+  - "<#37474F><st>                                                                                 </st>"
+  - ""
+  - "<gradient:#B9F6CA:#00C853><bold>ACTION CANCELLED</bold></gradient>"
+  - ""
+  - "<#CFD8DC>The arena '<#B9F6CA>%id%<#CFD8DC>' was <bold>not</bold> deleted."
+  - "<#CFD8DC>It is safe and sound."
+  - ""
+  - "<#37474F><st>                                                                                 </st>"
+
+deleted-arena:
+  - "<#37474F><st>                                                                                 </st>"
+  - ""
+  - "<gradient:#FF5252:#D32F2F><bold>DELETION SUCCESSFUL</bold></gradient>"
+  - ""
+  - "<#CFD8DC>The arena '<#FF8A80>%id%<#CFD8DC>' has been deleted permanently."
+  - ""
+  - "<#37474F><st>                                                                                 </st>"
+
+no-arena-found:
+  - "<#37474F><st>                                                                                 </st>"
+  - ""
+  - "<gradient:#FF1744:#D50000><bold>ARENA NOT FOUND</bold></gradient>"
+  - ""
+  - "<#CFD8DC>No arena found with the ID '<#FF8A80>%id%<#CFD8DC>'."
+  - "<#CFD8DC>Please check the ID and try again."
+  - ""
+  - "<#37474F><st>                                                                                 </st>"
+
+created-arenas:
+  - ""
+  - "<#BDBDBD>Here is the list of <#00E676><hover:show_text:'<#00E676>Playable arenas'>ready</hover><#BDBDBD> and <#FF5252><hover:show_text:'<#FF5252>Requires setup'>not ready</hover><#BDBDBD> arenas:"
+  - "<dark_gray>➥ <white>%arenas%"
+  - ""
+
+can-not-unregister-now: "<#FFCA28>⚠ <#BDBDBD>Cannot unregister this arena while <#FFD54F>players are inside<#BDBDBD>."
+
+no-arena-found-with-that-name: "<#FF1744>✖ <#BDBDBD>No arena found with <#FF5252>that ID<#BDBDBD>."
+
+no-arenas-registered: "<#FFCA28>⚠ <#BDBDBD>There are <#FFD54F>no arenas <#BDBDBD>registered yet!"
+
+statistics-loading: "<#FFB74D>⌛ <#BDBDBD>Your stats are still loading. Please try again in a moment."
+arena-not-available: "<#D50000>✖ <#BDBDBD>This arena instance is <#FF5252>not ready yet<#BDBDBD>."
+
+game-instance-not-present: "<#D50000>✖ <#BDBDBD>The game instance could <#FF5252>not be found<#BDBDBD>."
+
+# Command Messages
+help-message:
+  - "<#424242>▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬"
+  - "<#29B6F6>✦ <#E0E0E0>One in the Chamber <white>Player Commands <#29B6F6>✦"
+  - ""
+  - "<!i><#29B6F6>• <#FFCA28>/%label% help <gray>» <#BDBDBD>Show the available player commands."
+  - "<!i><#29B6F6>• <#FFCA28>/%label% join <white>[arena] <gray>» <#BDBDBD>Quick join or choose an arena."
+  - "<!i><#29B6F6>• <#FFCA28>/%label% start <white><arena> <gray>» <#BDBDBD>Start a populated lobby immediately."
+  - "<!i><#29B6F6>• <#FFCA28>/%label% leave <gray>» <#BDBDBD>Leave your current arena."
+  - "<!i><#29B6F6>• <#FFCA28>/%label% stats <white>[player] <gray>» <#BDBDBD>Open your stats or inspect another player's stats."
+  - "<#424242>▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬"
+
+admin-help-message:
+  - "<#424242>▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬"
+  - "<#00E676>✦ <#E0E0E0>One in the Chamber <white>Admin Commands <#00E676>✦"
+  - ""
+  - "<!i><#00E676>• <#81C784>/%label% reload <gray>» <#BDBDBD>Reload plugin configuration files."
+  - "<!i><#00E676>• <#81C784>/%label% stop <white>[arena] <gray>» <#BDBDBD>Stop your current game or a specific arena game."
+  - "<!i><#00E676>• <#81C784>/%label% kick <white><player> <gray>» <#BDBDBD>Kick a player out of their active arena."
+  - "<!i><#00E676>• <#81C784>/%label% create <white><arena id> <gray>» <#BDBDBD>Create a new arena."
+  - "<!i><#00E676>• <#81C784>/%label% delete <white><arena id> <gray>» <#BDBDBD>Delete an arena, with confirm or cancel flags."
+  - "<!i><#00E676>• <#81C784>/%label% edit <white><arena id> <gray>» <#BDBDBD>Open the setup menu for an arena."
+  - "<!i><#00E676>• <#81C784>/%label% list <gray>» <#BDBDBD>List all arenas and their readiness state."
+  - "<#424242>▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬"
+
+debug-help-message:
+  - "<#424242>▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬"
+  - "<#FFCA28>✦ <#E0E0E0>One in the Chamber <white>Debug Commands <#FFCA28>✦"
+  - ""
+  - "<!i><#FFCA28>• <#FFD54F>/%label% debug join <white>[arena] <gray>» <#BDBDBD>Force-join an arena for debugging."
+  - "<!i><#FFCA28>• <#FFD54F>/%label% debug timer <white>[arena] <time> <gray>» <#BDBDBD>Set an arena game's internal timer."
+  - "<!i><#FFCA28>• <#FFD54F>/%label% debug component <white><message> <gray>» <#BDBDBD>Parse and preview MiniMessage components."
+  - "<!i><#FFCA28>• <#FFD54F>/%label% debug dump <gray>» <#BDBDBD>Send the current timings report to the sender."
+  - "<#424242>▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬"
+
+correct-usage: "<red>Correct usage: %usage%"
+
+unrecognized-arguments: "<#FF1744>✖ <#BDBDBD>Unrecognized argument: <#FF5252>/%label% %arguments%"
+
+no-player-with-that-name: "<#FF1744>✖ <#BDBDBD>No player found with <#FF5252>that name<#BDBDBD>."
+
+reloaded-configuration: "<#00E676>✔ <#BDBDBD>Configuration files have been <#00E676>successfully reloaded<#BDBDBD>."
+
+kick-command:
+  not-playing: "<#FF1744>✖ <#BDBDBD>Player <#FF5252>%player% <#BDBDBD>is <#FF5252>not playing<#BDBDBD>."
+  kicked: "<#00E676>✔ <#BDBDBD>Player <#FF5252>%player% <#BDBDBD>has been kicked from <#00B0FF>%arena%<#BDBDBD>."
+
+stop-command:
+  correct-usage: "<#FF1744>✖ <#BDBDBD>Correct usage: <#FF5252>/%label% stop <arena>"
+  not-playing: "<#FF1744>✖ <#BDBDBD>The game is <#FF5252>not running <#BDBDBD>at the moment."
+  stopped: "<#00E676>✔ <#BDBDBD>The game has been <gradient:#FF1744:#D50000>forcibly stopped.</gradient>"
+
+start-command:
+  correct-usage: "<#FF1744>✖ <#BDBDBD>Correct sage: <#FF5252>/%label% start <arena>"
+  you-are-not-playing: "<#FF1744>✖ <#BDBDBD>You are <#FF5252>not in a game <#BDBDBD>to start it."
+  no-players: "<#FFCA28>⚠ <#BDBDBD>Can not start: <#FFD54F>No players <#BDBDBD>are currently in the arena!"
+  started: "<#00E676>✔ <#BDBDBD>The game has been <gradient:#00E676:#69F0AE>successfully started.</gradient>"
+```
+
+</details>
+
+[View on GitHub](https://github.com/Despical/OITC/blob/main/src/main/resources/messages.yml)

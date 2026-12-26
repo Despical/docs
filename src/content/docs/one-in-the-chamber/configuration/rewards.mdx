@@ -1,0 +1,153 @@
+---
+title: "rewards.yml"
+description: "Reward kills, milestones, wins, arena records and participation with console or player commands in OITC."
+---
+
+OITC reads command lists from `plugins/OITC/rewards.yml`. The examples in the default file are commented out. You can use vanilla commands for a first test. An economy payout needs a compatible economy command on your server.
+
+## First test
+
+Edit the existing sections and reload. The following example sends a message at five kills and congratulates the winner. Keep only one copy of each YAML key.
+
+```yaml
+enabled: true
+kill-milestone:
+  thresholds:
+    5:
+      - "tell %player% Five kills on %arena%!"
+first-place:
+  - "tell %player% You won with %kills% kills!"
+```
+
+Commands run from the console on the next tick. Use `p:` to run a command as the online player with their normal permissions. Configure only commands you trust. A leading slash is optional.
+
+## Reward triggers
+
+| Trigger | When it runs |
+| --- | --- |
+| `game-join`, `game-start` | After a participant joins the lobby or starts playing. |
+| `player-death`, `player-kill`, `arrow-kill` | When a participant dies, makes a kill or scores with an arrow. An arrow kill can trigger both kill lists. |
+| `kill-milestone` | When a player first reaches a configured number of kills in the round. |
+| `game-quit` | When a participant leaves during active play. |
+| `game-end` | For participants who finish the round. |
+| `first-place`, `second-place`, `third-place` | For the corresponding podium positions. |
+| `participation` | For finishers outside the podium, including draws. |
+| `flawless-win` | For a winner who finished with zero deaths. |
+| `personal-best`, `personal-arena-best`, `arena-record` | When a player exceeds the corresponding previous score. |
+| `win-streak`, `total-wins-milestone`, `games-played-milestone` | At the exact configured threshold after statistics are updated. |
+
+Spectators have no participant rewards. An administrative stop skips completion rewards. Commands already earned while playing can still run.
+
+## Kill bonus
+
+With an interval of 5 and an amount of 10, 12 kills earn 20 units at the end of the match. The example assumes your economy plugin provides `eco give`.
+
+```yaml
+kill-bonus:
+  interval-kills: 5
+  amount-per-interval: 10
+  commands:
+    - "eco give %player% %reward-amount%"
+```
+
+## Reward variables
+
+Use `%player%`, `%uuid%`, `%arena%`, `%players%`, `%players-left%`, `%timer%`, `%kills%`, `%deaths%`, `%kill-streak%`, `%victim%`, `%placement%`, `%wins%`, `%games-played%`, `%win-streak%`, `%personal-best%`, `%personal-arena-best%`, `%arena-record%`, `%threshold%` and `%reward-amount%`. Values are captured when the event happens. Placement is 0 outside the podium.
+
+## Default file
+
+<details>
+<summary>Show rewards.yml from OITC 3.0.0</summary>
+
+```yaml
+# One in the Chamber • command rewards
+# https://docs.despical.dev/one-in-the-chamber/configuration/rewards/
+# Console commands are the default. Prefix a command with "p:" to run it as the player.
+# Examples are disabled. Enable the individual commands that fit your server.
+enabled: true
+
+# %player%, %uuid%, %arena%, %players%, %players-left%, %timer%
+# %kills%, %deaths%, %kill-streak%, %victim% (kill events), %placement% (1–3 or 0)
+# %wins%, %games-played%, %win-streak%, %personal-best%, %personal-arena-best%
+# %arena-record%, %threshold% and %reward-amount% (kill bonus)
+game-join:
+  # - 'tell %player% Welcome to %arena%!'
+game-start:
+  # - 'tell %player% Game start!'
+game-quit:
+  # - 'tell %player% Game quit!'
+game-end:
+  # - 'tell %player% You finished with %kills% kills.'
+
+# Place commands stack with record and milestone rewards.
+first-place:
+  # - 'eco give %player% 50'
+second-place:
+  # - 'eco give %player% 25'
+third-place:
+  # - 'eco give %player% 15'
+participation:
+  # - 'tell %player% Thanks for playing!'
+
+# One payout at round end for complete groups of kills.
+kill-bonus:
+  interval-kills: 5
+  amount-per-interval: 10
+  commands:
+    # - 'eco give %player% %reward-amount%'
+
+# Exact round kill totals. Each threshold can trigger once per player per game.
+kill-milestone:
+  thresholds:
+    5:
+      # - 'tell %player% Reached %threshold%!'
+    10:
+      # - 'tell %player% Reached %threshold%!'
+    20:
+      # - 'tell %player% Reached %threshold%!'
+
+# An arrow kill triggers both player-kill and arrow-kill.
+player-death:
+  # - 'tell %player% Ready for another life?'
+player-kill:
+  # - 'tell %player% You defeated %victim%!'
+arrow-kill:
+  # - 'tell %player% Nice shot!'
+flawless-win:
+  # - 'tell %player% A perfect round!'
+personal-best:
+  # - 'tell %player% Personal best!'
+personal-arena-best:
+  # - 'tell %player% Personal arena best!'
+arena-record:
+  # - 'tell %player% Arena record!'
+
+win-streak:
+  thresholds:
+    3:
+      # - 'tell %player% Reached %threshold%!'
+    5:
+      # - 'tell %player% Reached %threshold%!'
+    10:
+      # - 'tell %player% Reached %threshold%!'
+total-wins-milestone:
+  thresholds:
+    10:
+      # - 'tell %player% Reached %threshold%!'
+    50:
+      # - 'tell %player% Reached %threshold%!'
+    100:
+      # - 'tell %player% Reached %threshold%!'
+games-played-milestone:
+  thresholds:
+    10:
+      # - 'tell %player% Reached %threshold%!'
+    50:
+      # - 'tell %player% Reached %threshold%!'
+    100:
+      # - 'tell %player% Reached %threshold%!'
+```
+
+</details>
+
+[View on GitHub](https://github.com/Despical/OITC/blob/main/src/main/resources/rewards.yml)

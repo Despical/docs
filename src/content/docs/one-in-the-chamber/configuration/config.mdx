@@ -1,0 +1,175 @@
+---
+title: "config.yml"
+description: "Choose OITC storage, combat, arrow trail, timer, chat and command settings with the full 3.0 default file."
+---
+
+The main file is `plugins/OITC/config.yml`. Change one setting at a time and use `/oitc reload` for gameplay and display settings. Restart after changing storage, the arena tick period or debug registration.
+
+## Storage and timing
+
+| Key | Default | Purpose |
+| --- | --- | --- |
+| `database` | `flat` | Saves statistics to `data/stats.yml`. Set `mysql` only after preparing [mysql.yml](/one-in-the-chamber/configuration/mysql/). |
+| `leaderboard-size` | 10 | Maximum number of ranked entries kept for each [leaderboard](/one-in-the-chamber/placeholders/leaderboard/). |
+| `arena-settings.tick-period` | 5 | Server ticks between arena scheduler runs. The scheduler accepts 1–20 and accumulates ticks for the game clock. |
+| `time-settings.game-time` | 600 | Maximum length of the active round in seconds. |
+| `time-settings.waiting-time` | 60 | Waiting lobby reminder timer. |
+| `time-settings.pre-game-waiting-time` | 15 | Countdown once enough players join. |
+| `time-settings.game-starting-time` | 10 | Shorter countdown as the lobby fills. |
+| `time-settings.full-game-starting-time` | 5 | Shorter countdown for a full lobby. |
+| `time-settings.ending-time` | 7 | Time to review the result or opt into a rematch. |
+
+The winning score is [per arena](/one-in-the-chamber/configuration/arenas/). Use the editor to change it. For a shorter session, try a 10-kill target and a 300-second match.
+
+## Combat and display
+
+Set [spawn protection and healing](/one-in-the-chamber/features/combat/) under `combat`. The [arrow trail](/one-in-the-chamber/features/arrow-trails/) section controls the shared particle settings. Each arena also has switches for the sidebar, boss bar, spectator entry and arrow trail.
+
+Keep `scoreboard-enabled` on to use the built-in sidebar. `name-tags-hidden` hides player name tags. `level-bar-timer` puts the countdown on the experience level display. `instant-leave` lets the bed skip the normal three-second delay.
+
+## Chat and commands
+
+`chat-settings.separate-chat` keeps match chat inside its arena. `disable-chat-in-game` silences it. The message templates are in [messages.yml](/one-in-the-chamber/configuration/messages/).
+
+To allow one extra command while playing, add it to the existing allowlist. Include the aliases your players use. A listed root such as `msg` allows its arguments. An entry such as `oitc stats` allows that subcommand with optional arguments.
+
+```yaml
+command-settings:
+  disable-commands-while-playing: true
+  allowed-commands:
+    - "oitc leave"
+    - "oitc stats"
+    - "oneinthechamber leave"
+    - "oneinthechamber stats"
+    - "msg"
+```
+
+Grant `oitc.commandblock.bypass` only to staff who need unrestricted commands during matches. Leave [debugging and profiling](/one-in-the-chamber/commands/debug/) off in normal operation.
+
+## Default file
+
+<details>
+<summary>Show config.yml from OITC 3.0.0</summary>
+
+```yaml
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+#                                                             #
+#                      One in the Chamber                     #
+#                         by Despical                         #
+#                                                             #
+#               https://github.com/Despical/OITC              #
+#         https://docs.despical.dev/one-in-the-chamber        #
+#                                                             #
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+# Choose the storage method for player data. Supported values are flat or mysql.
+# Restart to switch storage. Switching between flat and MySQL does not transfer records.
+# For the automatic 2.x upgrade, see https://docs.despical.dev/one-in-the-chamber/upgrade/
+database: flat
+
+# Maximum number of positions stored for leaderboard placeholders.
+# Increase this value to use positions beyond the default top 10.
+leaderboard-size: 10
+
+arena-settings:
+  # How often arena game logic should tick, in server ticks.
+  # Lower values make games update more often. Higher values reduce update frequency.
+  tick-period: 5
+
+combat:
+  # Protection in seconds after a respawn. Attacking ends it immediately.
+  spawn-protection: 2
+  heal-on-kill: false
+  regeneration: false
+
+arrow-trail:
+  # Each arena also has its own switch under Player Settings.
+  enabled: true
+  # Use a particle without extra data, e.g. END_ROD, CRIT, FLAME or ELECTRIC_SPARK.
+  particle: END_ROD
+  # Number of particles per update and ticks between updates (1 to 10).
+  count: 2
+  interval: 1
+
+time-settings:
+  # The player with the most kills wins when this timer expires.
+  game-time: 600
+
+  # How long, in seconds, a waiting arena can stay idle before sending waiting reminders.
+  waiting-time: 60
+
+  # How long, in seconds, the pre-game waiting phase can last.
+  # Set to 0 to start as soon as the minimum player count is reached.
+  pre-game-waiting-time: 15
+
+  # Countdown length, in seconds, after enough players are available to start.
+  # Set to 0 to skip the countdown when the accelerated start threshold is reached.
+  game-starting-time: 10
+
+  # Countdown length, in seconds, when the arena reaches its maximum player count.
+  # Set to 0 to start as soon as the arena is full.
+  full-game-starting-time: 5
+
+  # Duration, in seconds, of the ending phase before players are returned/reset.
+  ending-time: 7
+
+# If enabled, players will see the One in the Chamber scoreboard while playing.
+# This is the global scoreboard switch; arenas can still disable their own scoreboard separately.
+scoreboard-enabled: true
+
+# If enabled, player name tags are hidden during games.
+name-tags-hidden: false
+
+# If enabled, the player's experience level can be used as a timer display.
+level-bar-timer: false
+
+# If enabled, the leave item removes players from the arena instantly.
+instant-leave: false
+
+chat-settings:
+  # Whether the plugin should format arena chat using messages.yml formats.
+  # If false, chat messages use a simple "<player> message" format.
+  enable-formatting: true
+
+  # When enabled, arena chat is isolated from the rest of the server.
+  # Players inside arenas only see arena chat, and players outside do not see it.
+  separate-chat: true
+
+  # When enabled, players who are actively in a game cannot send chat messages.
+  disable-chat-in-game: false
+
+  # When enabled, alive players can also see dead/spectator chat messages.
+  dead-chat-visible-to-alive: false
+
+command-settings:
+  # When enabled, players who are in an arena can only use commands listed below.
+  disable-commands-while-playing: true
+
+  # Commands players may still use while playing.
+  # Use command roots such as "msg" to allow all arguments, or subcommands such as "oneinthechamber leave".
+  allowed-commands:
+    - "oneinthechamber leave"
+    - "oitc leave"
+    - "oneinthechamber stats"
+    - "oitc stats"
+
+# If enabled, the plugin checks for newer releases on startup.
+update-notifier: false
+
+# Enabling debug mode allows administrators to access advanced troubleshooting commands.
+# Keep this disabled on production servers unless you are actively testing or diagnosing an issue.
+debug: false
+
+# Event profiling measures how long One in the Chamber event listeners take to execute.
+# Useful for diagnosing lag or slow integrations, but usually not needed during normal gameplay.
+event-profiling:
+  enabled: false
+
+  # If enabled, every profiled event execution is logged with timing details.
+  # This can spam the console heavily, so only enable it for short debugging sessions.
+  verbose: false
+```
+
+</details>
+
+[View on GitHub](https://github.com/Despical/OITC/blob/main/src/main/resources/config.yml)

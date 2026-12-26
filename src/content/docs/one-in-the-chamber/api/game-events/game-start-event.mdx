@@ -1,0 +1,35 @@
+---
+title: "GameStartEvent"
+description: "Fires after the game enters active play, participants receive their kits and the round clock starts."
+---
+
+`dev.despical.oitc.api.event.game.GameStartEvent`
+
+Fires after the game enters active play, participants receive their kits and the round clock starts.
+
+Use this point to start a match timer or capture the initial participant list. Late spectators can arrive after this event.
+
+## Event contract
+
+Informational. The event cannot be cancelled.
+
+| Method | Result |
+| --- | --- |
+| `getGame().getPlayersLeft()` | Current participants, excluding spectators. |
+| `getGame().getTimer()` | Round time remaining in seconds. |
+
+The inherited methods are documented on [GameEvent](/one-in-the-chamber/api/game-events/game-event/).
+
+## Example
+
+Add this method to a registered Bukkit listener. Import `org.bukkit.event.EventHandler` and the event class above.
+
+```java
+@EventHandler
+public void onStart(GameStartEvent event) {
+    int size = event.getGame().getPlayersLeft().size();
+    getLogger().info(event.getArena().getId() + " started with " + size);
+}
+```
+
+[Full Javadoc](https://javadoc.despical.dev/one-in-the-chamber/dev/despical/oitc/api/event/game/GameStartEvent.html) · [API setup](/one-in-the-chamber/api/oitc-api/)

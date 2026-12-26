@@ -1,0 +1,37 @@
+---
+title: "PlayerJoinAttemptEvent"
+description: "Fires after arena eligibility checks and before OITC changes the inventory or adds the player to the game."
+---
+
+`dev.despical.oitc.api.event.player.PlayerJoinAttemptEvent`
+
+Fires after arena eligibility checks and before OITC changes the inventory or adds the player to the game.
+
+This event covers regular lobby joins and late spectator entry. Cancel to deny the join. Give the player a clear message about your access rule.
+
+## Event contract
+
+Cancellable. Read `isCancelled()` and use `setCancelled(true)` when you intend to prevent the action.
+
+| Method | Result |
+| --- | --- |
+| `getGame()` | Target game. |
+| `isSpectatorJoin()` | True when joining a match in progress to watch. |
+
+The inherited methods are documented on [PlayerEvent](/one-in-the-chamber/api/player-events/player-event/).
+
+## Example
+
+Add this method to a registered Bukkit listener. Import `org.bukkit.event.EventHandler` and the event class above.
+
+```java
+@EventHandler(ignoreCancelled = true)
+public void onJoin(PlayerJoinAttemptEvent event) {
+    if (event.isSpectatorJoin() && !event.getPlayer().hasPermission("matchlog.watch")) {
+        event.setCancelled(true);
+        event.getPlayer().sendMessage("Spectator access is required.");
+    }
+}
+```
+
+[Full Javadoc](https://javadoc.despical.dev/one-in-the-chamber/dev/despical/oitc/api/event/player/PlayerJoinAttemptEvent.html) · [API setup](/one-in-the-chamber/api/oitc-api/)

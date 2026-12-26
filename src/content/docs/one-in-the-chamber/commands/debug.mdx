@@ -1,0 +1,22 @@
+---
+title: "Debug Commands"
+description: "Enable OITC debugging and test the countdown, group joins, MiniMessage formatting and event timings on a staging server."
+---
+
+Enable `debug: true` in `config.yml` and restart. Grant `oitc.debug` only to trusted operators. Run these checks on a test arena because timer changes and joins affect real rounds.
+
+| Command | Permission | Result |
+| --- | --- | --- |
+| `/oitc debug join courtyard --players=Alex,Sam` | `oitc.debug.join` | Attempts to join the sender and the listed online players through the usual arena checks. |
+| `/oitc debug timer courtyard 5` | `oitc.debug.timer` | Sets the current phase to five seconds remaining. In a game you can omit the arena ID. |
+| `/oitc debug component <gold>Ready` | `oitc.debug.component` | Renders a MiniMessage component for the sender. |
+| `/oitc debug component --path=arena-full` | `oitc.debug.component` | Previews a configured message. |
+| `/oitc debug dump` | `oitc.debug.dump` | Prints the event timing report. |
+
+## Test an end condition
+
+1. Start a match with two players. Score a single kill, then set the timer to five seconds.
+2. Verify that the leader wins at zero and both players get their original inventories back.
+3. Repeat without a kill to verify the draw message. Inspect `/oitc stats` after each match.
+
+Enable `event-profiling.enabled` to gather event timing data. Use `event-profiling.verbose` only while investigating an issue. Turn off debugging and restart when testing is complete.

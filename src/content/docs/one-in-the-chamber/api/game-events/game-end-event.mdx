@@ -1,0 +1,41 @@
+---
+title: "GameEndEvent"
+description: "Fires after normal scoring, the result summary and the update of player statistics and arena records."
+---
+
+`dev.despical.oitc.api.event.game.GameEndEvent`
+
+Fires after normal scoring, the result summary and the update of player statistics and arena records.
+
+The ending timer is running. Read the winner here and handle the scoreless draw case. A forced stop has its own [GameStopEvent](/one-in-the-chamber/api/game-events/game-stop-event/).
+
+## Event contract
+
+Informational. The event cannot be cancelled.
+
+| Method | Result |
+| --- | --- |
+| `getWinner()` | Winning OITC user, or `null` in a draw. |
+| `getTop3()` | Ordered, read-only map of player UUIDs to final scores. A winner may be absent in a draw. |
+
+The inherited methods are documented on [GameEvent](/one-in-the-chamber/api/game-events/game-event/).
+
+## Example
+
+Add this method to a registered Bukkit listener. Import `org.bukkit.event.EventHandler` and the event class above.
+
+```java
+@EventHandler
+public void onResult(GameEndEvent event) {
+    var winner = event.getWinner();
+    if (winner == null) {
+        getLogger().info("Draw in " + event.getArena().getId());
+        return;
+    }
+
+    getLogger().info(winner.getName() + " won " + event.getArena().getId());
+    event.getTop3().forEach((id, score) -> getLogger().info(id + " scored " + score));
+}
+```
+
+[Full Javadoc](https://javadoc.despical.dev/one-in-the-chamber/dev/despical/oitc/api/event/game/GameEndEvent.html) · [API setup](/one-in-the-chamber/api/oitc-api/)

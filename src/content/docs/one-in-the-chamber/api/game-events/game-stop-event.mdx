@@ -1,0 +1,35 @@
+---
+title: "GameStopEvent"
+description: "Fires after a forced stop has removed the HUD, restored players and cleared the game membership list."
+---
+
+`dev.despical.oitc.api.event.game.GameStopEvent`
+
+Fires after a forced stop has removed the HUD, restored players and cleared the game membership list.
+
+Read the saved participant UUIDs for cleanup. Reasons include `SERVER_RELOAD`, `SERVER_SHUTDOWN`, `STOP_COMMAND` and `ARENA_DELETED`. A normal result uses [GameEndEvent](/one-in-the-chamber/api/game-events/game-end-event/).
+
+## Event contract
+
+Informational. The event cannot be cancelled.
+
+| Method | Result |
+| --- | --- |
+| `getStopReason()` | Reason for stopping. |
+| `getStoppedPlayers()` | Immutable UUID list captured before cleanup. |
+
+The inherited methods are documented on [GameEvent](/one-in-the-chamber/api/game-events/game-event/).
+
+## Example
+
+Add this method to a registered Bukkit listener. Import `org.bukkit.event.EventHandler` and the event class above.
+
+```java
+@EventHandler
+public void onStop(GameStopEvent event) {
+    getLogger().info(event.getStopReason() + " affected "
+        + event.getStoppedPlayers().size() + " players");
+}
+```
+
+[Full Javadoc](https://javadoc.despical.dev/one-in-the-chamber/dev/despical/oitc/api/event/game/GameStopEvent.html) · [API setup](/one-in-the-chamber/api/oitc-api/)

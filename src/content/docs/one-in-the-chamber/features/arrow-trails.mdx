@@ -1,0 +1,35 @@
+---
+title: "Arrow Trails"
+description: "Choose an OITC arrow particle, tune count and interval, disable trails per map and limit effects to nearby viewers."
+---
+
+Each tracked arrow can leave a trail so players can see where a shot came from. Only players and spectators in that arena, in the same world and within **64 blocks** of the arrow, receive the particle effect.
+
+## Change the effect
+
+Edit the existing `arrow-trail` section in `plugins/OITC/config.yml`.
+
+```yaml
+arrow-trail:
+  enabled: true
+  particle: END_ROD
+  count: 2
+  interval: 1
+```
+
+| Setting | Effect |
+| --- | --- |
+| `enabled` | Master switch for all maps. |
+| `particle` | A particle that requires no extra data. Try `END_ROD`, `CRIT`, `FLAME` or `ELECTRIC_SPARK`. |
+| `count` | Particles per update, clamped to 1–10. |
+| `interval` | Server ticks between updates, clamped to 1–10. A higher value leaves more space between particles. |
+
+Run `/oitc reload`. If the name is invalid or the particle needs additional data, OITC logs a warning and uses `END_ROD`.
+
+## Choose maps
+
+Open `/oitc edit courtyard`, select **Configure Player Settings** and click the **firework star**. Both the global and arena switches must be on. A hidden trail has no effect on damage or ammo.
+
+## Keep a busy arena readable
+
+Start with `count: 1` and `interval: 2` on a small map. Fire across a long sight line and watch from a second account. All arrows share one repeating task, which stops when the final tracked arrow is gone. Impacts, deaths, departures and round changes clean up shots. An airborne arrow expires after 200 ticks at most.

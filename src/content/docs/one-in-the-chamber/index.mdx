@@ -1,0 +1,44 @@
+---
+title: "One in the Chamber Documentation"
+description: "Install One in the Chamber on Paper, build your first arena, customize arrow trails and upgrade an existing OITC installation."
+tableOfContents: false
+---
+
+import { CardGrid, LinkCard, Aside } from "@astrojs/starlight/components";
+
+## One arrow per life
+
+**One in the Chamber** is a free-for-all Minecraft minigame. Start with a bow, one arrow and a sword. One arrow hit scores a kill. If you miss, you can earn another shot with a sword kill. The first player to reach **25 kills** wins by default.
+
+One server can run several arenas with separate targets, spawns, player limits and arrow trails. You can run your first match with two players and the built-in file storage.
+
+[Download the JAR](https://github.com/Despical/OITC/releases/latest) · [Source code](https://github.com/Despical/OITC) · [Javadocs](https://javadoc.despical.dev/one-in-the-chamber/)
+
+<Aside type="note" title="OITC 3.0">
+    Use Java 25 with Paper 1.21.11 through 26.4.x. If you already run 2.x, [read the upgrade guide](/one-in-the-chamber/upgrade/) before installing the new JAR.
+</Aside>
+
+## Get started
+
+<CardGrid>
+    <LinkCard title="Getting Started" href="/one-in-the-chamber/getting-started/" description="Install OITC and confirm that the server recognizes your build." />
+    <LinkCard title="Arena Setup" href="/one-in-the-chamber/arena-setup/" description="Explore the in-game editor, mark two spawns and register a playable map." />
+    <LinkCard title="Gameplay" href="/one-in-the-chamber/gameplay/" description="Learn how shots, streaks, time limits, ties and rematches work." />
+    <LinkCard title="Upgrading from 2.x" href="/one-in-the-chamber/upgrade/" description="Import existing arenas and player statistics, then check the results." />
+</CardGrid>
+
+## Customize a server
+
+<CardGrid>
+    <LinkCard title="Arrow Trails" href="/one-in-the-chamber/features/arrow-trails/" description="Pick a particle, adjust its density or disable trails for one map." />
+    <LinkCard title="Combat & Respawns" href="/one-in-the-chamber/features/combat/" description="Set protection, healing and spawn placement for fair fights." />
+    <LinkCard title="Rewards" href="/one-in-the-chamber/configuration/rewards/" description="Run commands for kills, milestones, records and finishes." />
+    <LinkCard title="Leaderboards" href="/one-in-the-chamber/placeholders/leaderboard/" description="Show rankings on a lobby board or hologram using PlaceholderAPI." />
+</CardGrid>
+
+## Reference
+
+- [Player commands](/one-in-the-chamber/commands/player/), [arena commands](/one-in-the-chamber/commands/arena/) and [administration](/one-in-the-chamber/commands/admin/)
+- [Main settings](/one-in-the-chamber/configuration/config/), [messages](/one-in-the-chamber/configuration/messages/), [menus](/one-in-the-chamber/configuration/menus/) and [MySQL](/one-in-the-chamber/configuration/mysql/)
+- [Spectator tools](/one-in-the-chamber/features/spectator-mode/), [arena music](/one-in-the-chamber/features/music/) and [join signs](/one-in-the-chamber/configuration/signs/)
+- [Developer API](/one-in-the-chamber/api/oitc-api/), [common problems](/one-in-the-chamber/misc/faq/) and [issue tracker](https://github.com/Despical/OITC/issues)

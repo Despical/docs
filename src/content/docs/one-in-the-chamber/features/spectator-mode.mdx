@@ -1,0 +1,24 @@
+---
+title: "Spectator Mode"
+description: "Allow players to watch live OITC matches and customize the spectator teleporter, flight settings, visibility and chat."
+---
+
+## Watch a live match
+
+Use `/oitc join courtyard` during an active round or interact with a linked arena sign. The editor's **Configure Player Settings → Spectator Joining** switch must be on. Quick join always searches for a waiting or starting lobby.
+
+Spectators can fly, follow players and see the match HUD. They cannot deal damage, take a podium position or earn participant rewards. A player who dies during a round respawns as a fighter.
+
+## Spectator items
+
+| Item | What it opens |
+| --- | --- |
+| Teleporter | A [paged list](/one-in-the-chamber/configuration/menu/spectator-teleporter/) of players you can follow. |
+| Spectator Settings | [Night vision, flight speed and visibility](/one-in-the-chamber/configuration/menu/spectator-settings/) for other spectators. |
+| Return to Lobby | The departure countdown. Use `/oitc leave` for an immediate exit. |
+
+Spectator preferences are saved with the player's statistics. Leaving restores the player's previous game mode, inventory, effects and flight settings.
+
+## Chat
+
+By default only spectators in the same match see spectator chat. Enable `chat-settings.dead-chat-visible-to-alive` to let participants read it. Customize `death-chat-format` in [messages.yml](/one-in-the-chamber/configuration/messages/).

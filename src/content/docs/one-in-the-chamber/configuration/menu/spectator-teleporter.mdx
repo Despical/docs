@@ -1,0 +1,62 @@
+---
+title: "spectator-teleporter-menu.yml"
+description: "Customize OITC spectator teleport items, player entries and page controls."
+---
+
+A spectator can right-click the **Teleporter** in hotbar slot 0 and select a participant. The five-row inventory uses a player entry template and previous and next page controls.
+
+Use `%target%` in the entry to display the player's name. Keep the navigation slots separate from player entries. The defaults put the previous and next buttons at slots 36 and 44. If the list changes while a viewer is watching, reopen it to select a current player.
+
+See [Spectator Mode](/one-in-the-chamber/features/spectator-mode/) to control who can watch a match.
+
+## Default file
+
+<details>
+<summary>Show menu/spectator-teleporter-menu.yml from OITC 3.0.0</summary>
+
+```yaml
+# =============================================================== #
+#          One in the Chamber - Spectator Teleporter Menu         #
+# =============================================================== #
+
+rows: 5
+title: "<#E67E22><bold>Teleporter</bold>"
+
+items:
+  spectator-teleporter:
+    slot: 0
+    material: COMPASS
+    name: "<#FF5252><bold>Teleporter"
+    lore:
+      - "<#B0BEC5>Right-click to teleport to"
+      - "<#B0BEC5>alive players."
+    no-players-message: "<#FF5252><bold>There are no alive players to spectate."
+
+  background-fill:
+    slots: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 17, 18, 26, 27, 35, 36, 37, 38, 39, 41, 42, 43, 44]
+    decoration-only: true
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+
+  teleport-player:
+    material: PLAYER_HEAD
+    name: "<#00E676><bold>%target%"
+    lore:
+      - "<#B0BEC5>Click to teleport to this player."
+
+  previous-page:
+    slot: 36
+    material: ARROW
+    name: "<#FFCA28><bold>Previous Page"
+    lore: []
+
+  next-page:
+    slot: 44
+    material: ARROW
+    name: "<#FFCA28><bold>Next Page"
+    lore: []
+```
+
+</details>
+
+[View on GitHub](https://github.com/Despical/OITC/blob/main/src/main/resources/menu/spectator-teleporter-menu.yml)

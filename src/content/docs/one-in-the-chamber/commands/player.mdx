@@ -1,0 +1,23 @@
+---
+title: "Player Commands"
+description: "Open OITC, join a lobby, spectate a live game, leave or inspect the stats menu."
+---
+
+Use `/oitc` or the long alias `/oneinthechamber`. The root menu includes shortcuts for **Play**, **Stats** and **Help**.
+
+| Command | What happens |
+| --- | --- |
+| `/oitc help` | Lists player commands. Staff see the entries allowed by their permissions. |
+| `/oitc join` | Picks the busiest waiting or starting arena with room for you. |
+| `/oitc join courtyard` | Joins that lobby, or enters as a spectator during an active match when the arena allows it. |
+| `/oitc leave` | Leaves immediately and restores your saved inventory at the end location. |
+| `/oitc stats` | Opens your statistics, including kills, shots, arrow kills and arena records. |
+| `/oitc stats Alex` | Inspects an online player or a returning player whose name the server still has cached. |
+
+## Access while playing
+
+Join, leave and stats are player commands. The `oitc.command.help` and `oitc.command.tabcompleter` permissions are granted by default. With the default command policy, players in an arena can use **leave** and **stats** with either alias. Staff can change the [allowlist](/one-in-the-chamber/configuration/config/).
+
+## Rejoin quickly
+
+At the end of a match, right-click the paper to join another lobby. On a single-arena server it reserves a place for the next round. Click again to cancel. The bed starts a three-second countdown that you can cancel with a second click.
